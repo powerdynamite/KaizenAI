@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .tree { margin-top: 70px; display: grid; gap: 0; justify-items: center; }
+  .q { background: var(--cream); color: var(--ink); border-radius: 18px; padding: 26px 34px; font: 700 34px S; text-align: center; box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); }
+  .stem { width: 4px; height: 44px; background: #44526e; }
+  .split { width: 70%; height: 4px; background: #44526e; position: relative; }
+  .branches { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .br { display: grid; justify-items: center; }
+  .br .lbl { margin: 0; padding: 6px 14px; border-radius: 999px; font: 700 18px S; letter-spacing: 1px; text-transform: uppercase; background: #2a3852; color: #c9d1de; }
+  .ans { margin-top: 22px; width: 100%; border-radius: 22px; padding: 34px 30px; background: var(--ink2); border: 2px solid #2a3852; }
+  .ans.fab { border-color: var(--red); }
+  .ans h3 { margin: 0 0 18px; font: 700 40px S; color: #fff; }
+  .ans.fab h3 em { font-style: normal; color: var(--red); }
+  .ans ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font: 500 27px/1.35 I; color: #c9d1de; }
+  .ans li::before { content: '✓ '; color: #7fd1a3; font-weight: 700; }
+  .tip { margin-top: 64px; padding: 30px 32px; border-radius: 18px; background: var(--red); color: #fff; font: 600 29px/1.4 I; }
+  .tip b { font-family: S; }
+</style></head>
+<body><div id="c" class="dark">
+  <div class="brand"><svg width="52" height="52" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F7F5F0"/><rect x="13" y="38" width="10" height="13" rx="2.5" fill="#0E1726"/><rect x="27" y="28" width="10" height="23" rx="2.5" fill="#0E1726"/><rect x="41" y="13" width="10" height="38" rx="2.5" fill="#E2492F"/></svg><span>Kaizen<b>AI</b></span></div>
+  <div class="eyebrow">Data &amp; Analytics</div>
+  <h1>Power BI or <em>Microsoft Fabric</em>?</h1>
+  <div class="tree">
+    <div class="q">How many systems does your data live in?</div>
+    <div class="stem"></div>
+    <div class="branches">
+      <div class="br"><span class="lbl">One to three</span>
+        <div class="ans"><h3>Power BI</h3><ul><li>Moderate volumes</li><li>A few refreshes a day is fine</li><li>Light transformations</li></ul></div></div>
+      <div class="br"><span class="lbl">Many, and growing</span>
+        <div class="ans fab"><h3>Power BI + <em>Fabric</em></h3><ul><li>Join CRM, ERP and finance</li><li>Keep history over time</li><li>Refreshes timing out</li></ul></div></div>
+    </div>
+  </div>
+  <div class="tip"><b>Either way:</b> fix the semantic model first. A messy model on a new platform is still a messy model.</div>
+  <div class="foot"><span>Power BI · Microsoft Fabric · Dataverse</span><strong>kaizenai.systems/blog</strong></div>
+</div></body></html>

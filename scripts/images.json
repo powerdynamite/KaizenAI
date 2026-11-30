@@ -410,5 +410,65 @@
       1500
     ],
     "out": "docs/brand/linkedin/posts/2026-12-10-q1-2027-quick-wins.png"
+  },
+  {
+    "id": "li-pipelines",
+    "kind": "html",
+    "src": "scripts/visuals/pipelines.html",
+    "size": [
+      1200,
+      1500
+    ],
+    "out": "docs/brand/linkedin/posts/2026-12-14-pipelines-host.png"
+  },
+  {
+    "id": "li-dataverse-security",
+    "kind": "html",
+    "src": "scripts/visuals/dataverse-security.html",
+    "size": [
+      1200,
+      1500
+    ],
+    "out": "docs/brand/linkedin/posts/2026-12-16-dataverse-security.png"
+  },
+  {
+    "id": "li-ppm-ai-status",
+    "kind": "html",
+    "src": "scripts/visuals/ppm-ai-status.html",
+    "size": [
+      1200,
+      1500
+    ],
+    "out": "docs/brand/linkedin/posts/2026-12-17-ppm-ai-status-report.png"
+  },
+  {
+    "id": "li-pa-mistakes",
+    "kind": "html",
+    "src": "scripts/visuals/power-automate-mistakes.html",
+    "size": [
+      1200,
+      1500
+    ],
+    "out": "docs/brand/linkedin/posts/2027-01-05-power-automate-mistakes.png"
+  },
+  {
+    "id": "li-pbi-fabric",
+    "kind": "html",
+    "src": "scripts/visuals/power-bi-or-fabric.html",
+    "size": [
+      1200,
+      1500
+    ],
+    "out": "docs/brand/linkedin/posts/2027-01-07-power-bi-or-fabric.png"
+  },
+  {
+    "id": "li-copilot-permissions",
+    "kind": "html",
+    "src": "scripts/visuals/copilot-permissions.html",
+    "size": [
+      1200,
+      1500
+    ],
+    "out": "docs/brand/linkedin/posts/2027-01-11-copilot-permissions.png"
   }
 ]

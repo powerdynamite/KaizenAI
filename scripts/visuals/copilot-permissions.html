@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .share { margin-top: 64px; background: #fff; border-radius: 22px; box-shadow: 0 30px 70px -30px rgba(14,23,38,.45); border: 1px solid #e3ded3; overflow: hidden; }
+  .share .hd { padding: 22px 28px; font: 700 26px S; border-bottom: 1px solid #ece8df; display: flex; gap: 14px; align-items: center; }
+  .file { width: 40px; height: 48px; border-radius: 6px; background: #2f7d4f; color: #fff; display: grid; place-items: center; font: 800 18px S; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 24px 30px; border-bottom: 1px solid #f1eee7; font: 500 28px I; }
+  .row:last-child { border-bottom: 0; }
+  .row small { font: 600 19px I; color: var(--muted); }
+  .row.warn { background: #fdecea; }
+  .row.warn b { color: #a5281a; font-family: S; }
+  .row.warn small { color: #a5281a; }
+  .chat { margin-top: 40px; display: grid; gap: 18px; font: 400 29px/1.45 I; }
+  .me { justify-self: end; background: #dfe7f7; padding: 16px 22px; border-radius: 20px 20px 6px 20px; }
+  .ai { max-width: 88%; background: var(--sand); padding: 18px 22px; border-radius: 20px 20px 20px 6px; }
+  .ai b { color: #a5281a; }
+  .fix { margin: 56px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; counter-reset: f; }
+  .fix li { counter-increment: f; display: flex; gap: 12px; align-items: baseline; padding: 24px 22px; border-radius: 16px; background: #fff; border: 1px solid #e3ded3; font: 500 26px/1.3 I; }
+  .fix li::before { content: counter(f, decimal-leading-zero); font: 700 19px S; color: var(--red); }
+</style></head>
+<body><div id="c" class="light">
+  <div class="brand"><svg width="52" height="52" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E1726"/><rect x="13" y="38" width="10" height="13" rx="2.5" fill="#F7F5F0"/><rect x="27" y="28" width="10" height="23" rx="2.5" fill="#F7F5F0"/><rect x="41" y="13" width="10" height="38" rx="2.5" fill="#E2492F"/></svg><span>Kaizen<b>AI</b></span></div>
+  <div class="eyebrow">Copilot readiness</div>
+  <h1>Copilot doesn't leak data. <em>Permissions</em> do.</h1>
+  <div class="share">
+    <div class="hd"><span class="file">X</span>Salary review 2026.xlsx</div>
+    <div class="row"><span>HR team</span><small>Can edit</small></div>
+    <div class="row warn"><span><b>Everyone except external users</b></span><small>Can view</small></div>
+  </div>
+  <div class="chat">
+    <div class="me">What are the salary bands for my team?</div>
+    <div class="ai">Here's what I found in <b>Salary review 2026.xlsx</b>…</div>
+  </div>
+  <ol class="fix">
+    <li>Find overshared sites and links</li>
+    <li>Give every site an owner</li>
+    <li>Label sensitive content</li>
+    <li>Pilot with a small group</li>
+  </ol>
+  <div class="foot"><span>Microsoft 365 Copilot · SharePoint · Purview</span><strong>kaizenai.systems/blog</strong></div>
+</div></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .app { margin-top: 56px; background: #fff; color: var(--ink); border-radius: 24px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.75); }
+  .app .hd { display: flex; justify-content: space-between; align-items: center; padding: 24px 30px; border-bottom: 1px solid #ece8df; font: 700 28px S; }
+  .app .hd small { font: 500 19px I; color: var(--muted); }
+  .health { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 22px 30px; border-bottom: 1px solid #ece8df; }
+  .h { border-radius: 14px; padding: 14px 16px; background: #f6f4ef; font: 600 18px I; color: #5b6475; }
+  .h b { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 700 24px S; color: var(--ink); }
+  .dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+  .g { background: #2f9e5b; } .a { background: #e8a317; } .r { background: #d13b2a; }
+  .calc { padding: 10px 30px 0; font: 600 16px I; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
+  .draft { margin: 18px 30px 30px; border: 2px dashed #e7b3a9; border-radius: 18px; padding: 22px 24px; background: #fff8f6; }
+  .draft .lbl { display: flex; gap: 10px; align-items: center; font: 700 18px S; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); }
+  .draft p { margin: 12px 0 0; font: 400 24px/1.5 I; color: #2b3445; }
+  .draft mark { background: #fde3dd; color: inherit; padding: 0 4px; border-radius: 4px; }
+  .draft .src { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .draft .src span { font: 600 16px I; background: #fff; border: 1px solid #ecd9d4; padding: 5px 10px; border-radius: 999px; color: #5b6475; }
+  .btns { display: flex; gap: 12px; margin-top: 18px; }
+  .btns span { font: 700 20px S; padding: 12px 20px; border-radius: 12px; }
+  .btns .y { background: var(--red); color: #fff; } .btns .n { border: 1px solid #d8d2c6; }
+  .rule { margin-top: 48px; font: 500 30px/1.45 I; color: #c9d1de; }
+  .rule b { color: #fff; font-family: S; }
+</style></head>
+<body><div id="c" class="dark">
+  <div class="brand"><svg width="52" height="52" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F7F5F0"/><rect x="13" y="38" width="10" height="13" rx="2.5" fill="#0E1726"/><rect x="27" y="28" width="10" height="23" rx="2.5" fill="#0E1726"/><rect x="41" y="13" width="10" height="38" rx="2.5" fill="#E2492F"/></svg><span>Kaizen<b>AI</b></span></div>
+  <div class="eyebrow">Kaizen PPM · AI</div>
+  <h1>AI should <em>explain</em> project health, never set it.</h1>
+  <div class="app">
+    <div class="hd">Status report · CRM Upgrade<small>Week 49</small></div>
+    <div class="calc">Calculated from schedule, cost and risk data</div>
+    <div class="health">
+      <div class="h">Schedule<b><i class="dot a"></i>Amber</b></div>
+      <div class="h">Budget<b><i class="dot g"></i>Green</b></div>
+      <div class="h">Risk<b><i class="dot r"></i>Red</b></div>
+      <div class="h">Scope<b><i class="dot g"></i>Green</b></div>
+    </div>
+    <div class="draft">
+      <div class="lbl">✦ AI draft · needs your review</div>
+      <p>Schedule is amber because <mark>data migration slipped 6 days</mark> against the baseline. Risk is red: <mark>a new high-impact risk</mark> on the vendor API was raised on Tuesday. Budget is on track.</p>
+      <div class="src"><span>Task: Data migration</span><span>Risk R-14</span><span>Baseline v2</span></div>
+      <div class="btns"><span class="y">Edit and submit</span><span class="n">Discard</span></div>
+    </div>
+  </div>
+  <p class="rule"><b>The ratings are calculated.</b> The AI writes the sentence, cites the records, and a person submits it.</p>
+  <div class="foot"><span>Kaizen PPM · Copilot · Dataverse</span><strong>kaizenai.systems/blog</strong></div>
+</div></body></html>

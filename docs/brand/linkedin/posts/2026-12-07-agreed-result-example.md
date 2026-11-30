@@ -1,7 +1,7 @@
 # LinkedIn post: What an agreed result looks like (Monday 7 December 2026, 12:30 PKT)
 
 Image: `2026-12-07-agreed-result-example.png`
-Link (first comment): https://kaizenai.systems/packages/
+No first comment needed: the link is in the post.
 
 ---
 
@@ -21,6 +21,7 @@ Now everyone knows what "done" means. If we miss it, we fix it at no extra cost.
 
 The 30 minutes spent agreeing the result is the most valuable part of any project.
 
-See our fixed-price packages in the first comment 👇
+See our fixed-price packages:
+👉 https://kaizenai.systems/packages/
 
 #ResultsAsAService #PowerApps #PowerPlatform #FixedPrice #ProjectDelivery

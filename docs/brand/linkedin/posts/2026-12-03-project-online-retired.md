@@ -1,7 +1,7 @@
 # LinkedIn post: Project Online has retired (Thursday 3 December 2026, 12:30 PKT)
 
 Image: `2026-12-03-project-online-retired.png`
-Link (first comment): https://kaizenai.systems/products/kaizen-ppm/
+No first comment needed: the link is in the post.
 
 ---
 
@@ -21,11 +21,8 @@ Kaizen PPM is project and portfolio management built on Dataverse, deployed into
 
 We also published a practical checklist for leaving Project Online, useful whichever tool you choose.
 
-Both links in the first comment 👇
+👉 Kaizen PPM: https://kaizenai.systems/products/kaizen-ppm/
+👉 Migration checklist: https://kaizenai.systems/blog/leaving-project-online-checklist/
 
 #ProjectOnline #ProjectManagement #PMO #PPM #Dataverse #PowerPlatform
 
-## First comment
-
-Kaizen PPM: https://kaizenai.systems/products/kaizen-ppm/
-Migration checklist: https://kaizenai.systems/blog/leaving-project-online-checklist/

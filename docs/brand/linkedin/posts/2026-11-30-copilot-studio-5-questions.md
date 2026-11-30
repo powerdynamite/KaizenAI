@@ -1,7 +1,7 @@
 # LinkedIn post: 5 questions before you build a Copilot Studio agent (Monday 30 November 2026, post now)
 
 Image: `2026-11-30-copilot-studio-5-questions.png`
-Link (first comment): https://kaizenai.systems/services/ai-agents/
+No first comment needed: the link is in the post.
 
 ---
 
@@ -27,6 +27,7 @@ Agents drift as data and processes change. Someone needs to review it monthly.
 
 Get these right and the build is the easy part.
 
-Planning an agent? We'll help you answer these in a free 30-minute call. Link in the first comment 👇
+Planning an agent? We'll help you answer these in a free 30-minute call:
+👉 https://kaizenai.systems/services/ai-agents/
 
 #CopilotStudio #AIagents #Microsoft365 #PowerPlatform #AIGovernance
