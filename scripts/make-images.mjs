@@ -62,6 +62,18 @@ li{gap:28px;align-items:baseline;padding:21px 0;font:500 34px/1.25 I}li::before{
 const tmp = mkdtempSync(resolve(tmpdir(), 'kz-img-'));
 const browser = await chromium.launch();
 for (const s of specs.filter((x) => !only.length || only.includes(x.id))) {
+  // kind "html": a hand-made design in scripts/visuals/, rendered as-is.
+  if (s.kind === 'html') {
+    const [vw, vh] = s.size || [1200, 1500];
+    const page = await browser.newPage({ viewport: { width: vw, height: vh } });
+    await page.goto(`file://${resolve(root, s.src)}`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    await page.locator('#c').screenshot({ path: resolve(root, s.out) });
+    console.log(`ok  ${s.out}`);
+    await page.close();
+    continue;
+  }
   const [w, h] = s.kind === 'og' ? [1200, 630] : [1200, 1200];
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const file = resolve(tmp, `${s.id}.html`);

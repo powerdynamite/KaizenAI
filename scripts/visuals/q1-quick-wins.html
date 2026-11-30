@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .board { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .col { background: #fff; border: 1px solid #e3ded3; border-radius: 22px; padding: 24px; box-shadow: 0 24px 50px -30px rgba(14,23,38,.35); }
+  .col h3 { margin: 0 0 18px; display: flex; justify-content: space-between; align-items: baseline; font: 700 30px S; }
+  .col h3 small { font: 600 18px I; color: var(--muted); }
+  .task { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; padding: 22px 18px; margin-bottom: 16px; border-radius: 16px; background: var(--cream); border: 1px solid #e8e3d9; font: 500 26px/1.35 I; min-height: 200px; }
+  .task:last-child { margin-bottom: 0; }
+  .box { width: 34px; height: 34px; border-radius: 9px; border: 3px solid var(--red); display: grid; place-items: center; margin-top: 2px; }
+  .box.on { background: var(--red); }
+  .task small { display: block; margin-top: 6px; font: 600 17px I; color: var(--muted); }
+  .tag { display: table; margin-top: 14px; font: 700 15px S; letter-spacing: 1px; text-transform: uppercase; color: var(--red); background: #fbe3de; padding: 4px 10px; border-radius: 8px; }
+  .note { margin-top: 26px; padding: 26px 30px; border-radius: 18px; background: var(--ink); color: var(--cream); font: 400 28px I; }
+  .note strong { font-family: S; font-weight: 700; color: #fff; }
+</style></head>
+<body><div id="c" class="light">
+  <div class="brand"><svg width="52" height="52" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E1726"/><rect x="13" y="38" width="10" height="13" rx="2.5" fill="#F7F5F0"/><rect x="27" y="28" width="10" height="23" rx="2.5" fill="#F7F5F0"/><rect x="41" y="13" width="10" height="38" rx="2.5" fill="#E2492F"/></svg><span>Kaizen<b>AI</b></span></div>
+  <div class="eyebrow">Planning 2027?</div>
+  <h1>Microsoft <em>quick wins</em> for Q1.</h1>
+  <div class="board">
+    <div class="col"><h3>January <small>Week 1–4</small></h3>
+      <div class="task"><span class="box on"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Check who can see what, before Copilot does<span class="tag">Copilot</span></div></div>
+      <div class="task"><span class="box"></span><div>Review unused Microsoft licences<span class="tag">Cost</span></div></div>
+    </div>
+    <div class="col"><h3>February <small>Week 5–8</small></h3>
+      <div class="task"><span class="box"></span><div>Turn on DLP and Managed Environments<span class="tag">Governance</span></div></div>
+      <div class="task"><span class="box"></span><div>Alert on failed Power Automate runs<span class="tag">Automation</span></div></div>
+    </div>
+    <div class="col"><h3>March <small>Week 9–13</small></h3>
+      <div class="task"><span class="box"></span><div>Write and test your outage fallback plan<span class="tag">Resilience</span></div></div>
+      <div class="task"><span class="box"></span><div>Plan 2027 agents with Copilot Studio<span class="tag">AI agents</span></div></div>
+    </div>
+  </div>
+  <div class="note"><strong>Each one takes days, not months.</strong> Fixed price per item.</div>
+  <div class="foot"><span>Microsoft 365 · Power Platform · Copilot</span><strong>kaizenai.systems/packages</strong></div>
+</div></body></html>

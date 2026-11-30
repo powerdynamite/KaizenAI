@@ -1,0 +1,18 @@
+/* Shared styles for hand-made LinkedIn visuals (rendered by scripts/make-images.mjs). */
+@font-face { font-family: S; src: url(../../node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: I; src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); font-weight: 100 900; }
+:root { --ink: #0E1726; --ink2: #1c2638; --cream: #F7F5F0; --sand: #ECE8DF; --red: #E2492F; --muted: #8a94a6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+#c { width: 1200px; height: 1500px; position: relative; overflow: hidden; font-family: I; padding: 84px 88px; }
+.dark { background: var(--ink); color: var(--cream); }
+.light { background: var(--cream); color: var(--ink); }
+.brand { display: flex; align-items: center; gap: 16px; font: 700 30px S; letter-spacing: -0.8px; }
+.brand b { color: var(--red); }
+.eyebrow { margin-top: 64px; font: 600 22px I; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 16px 0 0; font: 700 76px/1.04 S; letter-spacing: -2.4px; }
+h1 em { font-style: normal; color: var(--red); }
+.foot { position: absolute; left: 88px; right: 88px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; font: 500 24px I; color: var(--muted); }
+.foot strong { font-weight: 600; }
+.dark .foot strong { color: var(--cream); }
+.light .foot strong { color: var(--ink); }
