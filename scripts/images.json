@@ -370,5 +370,68 @@
     ],
     "tagline": "Power Automate · Microsoft 365 · Resilience",
     "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "li-copilot-studio-questions",
+    "kind": "linkedin",
+    "out": "docs/brand/linkedin/posts/2026-11-30-copilot-studio-5-questions.png",
+    "eyebrow": "Copilot Studio",
+    "title": "5 questions to answer <em>before</em> you build an agent.",
+    "items": [
+      "Which decision or task does it take off someone's desk?",
+      "Which data may it read, for which user?",
+      "What is it allowed to change, and who approves?",
+      "How will you know it gave a wrong answer?",
+      "Who owns it after go-live?"
+    ],
+    "tagline": "Copilot Studio · AI agents · Governance",
+    "foot": "kaizenai.systems"
+  },
+  {
+    "id": "li-project-online-retired",
+    "kind": "linkedin",
+    "out": "docs/brand/linkedin/posts/2026-12-03-project-online-retired.png",
+    "eyebrow": "Project Online has retired",
+    "title": "Still running projects on a <em>workaround</em>?",
+    "items": [
+      "Your project history, migrated, not lost",
+      "Gantt, Kanban, finance, resources and risks",
+      "In your own Microsoft 365 tenant",
+      "One-time fixed price, no per-user fee from us"
+    ],
+    "tagline": "Kaizen PPM · Dataverse · Power Platform",
+    "foot": "kaizenai.systems/products/kaizen-ppm"
+  },
+  {
+    "id": "li-agreed-result",
+    "kind": "linkedin",
+    "out": "docs/brand/linkedin/posts/2026-12-07-agreed-result-example.png",
+    "eyebrow": "Results as a Service, in practice",
+    "title": "\"Build us an app\" is not a <em>result</em>.",
+    "items": [
+      "Who: field inspectors, 40 of them",
+      "What: log an inspection offline in under 2 minutes",
+      "Proof: managers see it the same day, with photos",
+      "Out of scope: reporting, written down up front",
+      "Then: one fixed price for exactly that"
+    ],
+    "tagline": "Fixed price · Agreed result · Managed plan",
+    "foot": "kaizenai.systems/packages"
+  },
+  {
+    "id": "li-q1-quick-wins",
+    "kind": "linkedin",
+    "out": "docs/brand/linkedin/posts/2026-12-10-q1-2027-quick-wins.png",
+    "eyebrow": "Planning 2027?",
+    "title": "5 Microsoft <em>quick wins</em> for Q1.",
+    "items": [
+      "Check who can see what before Copilot does",
+      "Turn on Power Platform DLP and Managed Environments",
+      "Review unused Microsoft licences",
+      "Alert on failed Power Automate runs",
+      "Write your Microsoft 365 outage fallback plan"
+    ],
+    "tagline": "Microsoft 365 · Power Platform · Copilot",
+    "foot": "kaizenai.systems/packages"
   }
 ]

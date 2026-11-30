@@ -14,7 +14,11 @@ Each post goes up on the KaizenAI page on the day its blog article publishes (th
 | Fri 20 Nov | Poll: do you have a Microsoft 365 fallback plan? | (poll, no image) | `2026-11-20-poll-fallback-plan.md` |
 | Mon 23 Nov | 3 settings that make flows survive an outage | `2026-11-23-power-automate-resilience.png` | `2026-11-23-power-automate-resilience.md` |
 | Tue 24 Nov | Configuration-driven form engine | `2026-11-24-configuration-driven-form-engine-dataverse.png` | `2026-11-24-configuration-driven-form-engine-dataverse.md` |
+| Mon 30 Nov | 5 questions before you build a Copilot Studio agent | `2026-11-30-copilot-studio-5-questions.png` | `2026-11-30-copilot-studio-5-questions.md` |
 | Tue 1 Dec | Power Platform Pipelines: platform or custom host | `2026-12-01-power-platform-pipelines-platform-vs-custom-host.png` | `2026-12-01-power-platform-pipelines-platform-vs-custom-host.md` |
+| Thu 3 Dec, 12:30 PKT | Project Online has retired: Kaizen PPM | `2026-12-03-project-online-retired.png` | `2026-12-03-project-online-retired.md` |
+| Mon 7 Dec, 12:30 PKT | What an agreed result looks like | `2026-12-07-agreed-result-example.png` | `2026-12-07-agreed-result-example.md` |
 | Tue 8 Dec | Debugging Dataverse security | `2026-12-08-debugging-dataverse-security.png` | `2026-12-08-debugging-dataverse-security.md` |
+| Thu 10 Dec, 12:30 PKT | 5 Microsoft quick wins for Q1 2027 | `2026-12-10-q1-2027-quick-wins.png` | `2026-12-10-q1-2027-quick-wins.md` |
 
 To regenerate or add images: edit `scripts/images.json`, then run `node scripts/make-images.mjs [id]`.
