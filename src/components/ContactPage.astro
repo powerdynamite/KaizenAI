@@ -59,6 +59,7 @@ const bookTitle = { en: 'Book a free 30-minute call', de: 'Kostenloses 30-Minute
         <div class="item"><h2 class="label">{s.phone}</h2>{SITE.phones.map((p) => <a class="big" dir="ltr" href={`tel:${p.tel}`}>{p.display}</a>)}</div>
         {SITE.whatsapp && <div class="item"><h2 class="label">{s.whatsapp}</h2><a class="big" href={`https://wa.me/${SITE.whatsapp}`} rel="noopener" target="_blank">{s.whatsappLink}</a></div>}
         {SITE.social.linkedin && <div class="item"><h2 class="label">{s.linkedin}</h2><a class="big" href={SITE.social.linkedin} rel="me noopener" target="_blank">{s.linkedinLink}</a></div>}
+        {SITE.social.youtube && <div class="item"><h2 class="label">{s.youtube}</h2><a class="big" href={SITE.social.youtube} rel="me noopener" target="_blank">{s.youtubeLink}</a></div>}
         <div class="item"><h2 class="label">{s.how}</h2><p>{s.workMode}<br /><span class="muted">{s.homeBase}: {SITE.location}.</span></p></div>
       </aside>
     </div>

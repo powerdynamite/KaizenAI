@@ -40,6 +40,7 @@ const year = new Date().getFullYear();
           <li><a dir="ltr" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           {SITE.phones.map((p) => <li><a dir="ltr" href={`tel:${p.tel}`}>{p.display}</a></li>)}
           {SITE.social.linkedin && <li><a href={SITE.social.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>}
+          {SITE.social.youtube && <li><a href={SITE.social.youtube} rel="me noopener" target="_blank">YouTube</a></li>}
         </ul>
       </div>
       <div>

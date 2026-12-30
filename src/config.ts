@@ -42,6 +42,7 @@ export const SITE = {
   // Company profiles (Organization sameAs).
   social: {
     linkedin: 'https://www.linkedin.com/company/kaizenai-systems/',
+    youtube: 'https://www.youtube.com/@KaizenAISystems',
     github: 'https://github.com/powerdynamite',
   },
   // Founder's public profiles (Person sameAs): they let search engines and AI

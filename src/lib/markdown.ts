@@ -263,6 +263,7 @@ ${SITE.emails.sales ? `- Sales & proposals: ${SITE.emails.sales}\n` : ''}${SITE.
 ${SITE.whatsapp ? `- WhatsApp: https://wa.me/${SITE.whatsapp}\n` : ''}- Works: ${SITE.workMode} (home base: ${SITE.location})
 - Contact form: ${u('/contact/')}
 - LinkedIn: ${SITE.social.linkedin}
+- YouTube: ${SITE.social.youtube}
 
 Topics we can help with: ${[...services.map((s) => s.title), 'Kaizen PPM demo'].join(', ')}.
 `;

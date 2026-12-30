@@ -18,6 +18,7 @@ Key facts:
 ${SITE.emails.sales ? `- Sales & proposals: ${SITE.emails.sales}\n` : ''}${SITE.emails.support ? `- Kaizen PPM support: ${SITE.emails.support}\n` : ''}${SITE.emails.careers ? `- Careers: ${SITE.emails.careers}\n` : ''}- Phone: ${SITE.phones.map((p) => p.display).join(', ')}
 - Website: ${SITE.url}
 - LinkedIn: ${SITE.social.linkedin}
+- YouTube: ${SITE.social.youtube}
 
 Every page below has a Markdown version (the same URL path ending in \`.md\`). The complete site text is at ${u('/llms-full.txt')}.
 
