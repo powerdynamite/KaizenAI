@@ -1,5 +1,6 @@
 ---
 title: 'CRM and telephony integration: a practical guide (and what we learned building one)'
+seoTitle: "CRM and Telephony Integration: A Practical Guide"
 description: 'Connect your CRM to your phone system so calls arrive with a name and land on the customer record. The patterns, the pitfalls and how to plan one.'
 date: 2026-11-01
 category: Systems Integration

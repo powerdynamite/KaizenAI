@@ -5,6 +5,11 @@ import { SITE } from '../../config';
 import { publishedPosts } from '../../lib/markdown';
 import { ORG_ID, breadcrumbs } from '../../lib/schema';
 const posts = await publishedPosts();
+const ppm = (p: (typeof posts)[number]) => p.data.category === 'Kaizen PPM';
+const groups = [
+  { label: 'Kaizen PPM', title: 'Project management, with screenshots', text: 'One question per article, answered in the app.', items: posts.filter(ppm) },
+  { label: 'Microsoft and AI', title: 'Notes from our delivery work', text: 'AI agents, Copilot, Dynamics 365, Power Platform and Azure.', items: posts.filter((p) => !ppm(p)) },
+];
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 const blog = {
   '@type': 'Blog',
@@ -16,34 +21,42 @@ const blog = {
 };
 ---
 <Base
-  title="Blog: AI Agents, Copilot, Dynamics 365 & Power Platform"
-  description="Practical, no-hype notes on AI agents, Microsoft 365 Copilot and Cowork, Dynamics 365, Power Platform and DevSecOps from KaizenAI."
+  title="Blog: Project Management, Power Platform and AI"
+  description="How Kaizen PPM works, with screenshots: schedules, people, costs, risks and Project Online migration. Plus notes on AI agents, Dynamics 365 and Power Platform."
   markdown="/blog.md"
   schema={[blog, breadcrumbs([{ name: 'Blog', path: '/blog/' }])]}
 >
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={[{ name: 'Blog', path: '/blog/' }]} />
-      <h1>Journal</h1>
-      <p class="lead">Practical, no-hype notes on AI and Microsoft from our delivery work. <a href="/rss.xml">Subscribe via RSS</a>.</p>
+      <h1>Blog</h1>
+      <p class="lead">How Kaizen PPM works, with screenshots, and practical notes on AI and Microsoft. <a href="/rss.xml">Subscribe via RSS</a>.</p>
     </div>
   </section>
-  <section class="section">
-    <div class="container">
-      <ol class="rows">
-        {posts.map((p) => (
-          <li>
-            <a class="row-link post" href={`/blog/${p.id}/`}>
-              <span class="num"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></span>
-              <span class="title">{p.data.title}</span>
-              <span class="desc">{p.data.description}</span>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  {groups.filter((g) => g.items.length).map((g, i) => (
+    <section class={`section${i % 2 ? '' : ' section--tint'}`}>
+      <div class="container split">
+        <div>
+          <span class="label"><b>{String(i + 1).padStart(2, '0')}</b>{g.label}</span>
+          <h2 class="side-h">{g.title}</h2>
+          <p class="side-p">{g.text}</p>
+          {i === 0 && <p class="side-note"><a href="/products/kaizen-ppm/">What is Kaizen PPM? →</a></p>}
+        </div>
+        <ol class="rows">
+          {g.items.map((p) => (
+            <li>
+              <a class="row-link post" href={`/blog/${p.id}/`}>
+                <span class="num"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></span>
+                <span class="title">{p.data.title}</span>
+                <span class="desc">{p.data.description}</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
 </Base>
 <style>
   .post { grid-template-columns: 8rem 1.3fr 1.2fr 2rem; }

@@ -1,123 +1,91 @@
 ---
-title: "How Kaizen PPM uses AI: it explains, it never decides"
-description: "Most AI in project tools produces confident fiction. The four-rung value ladder we use in Kaizen PPM, and the questions to ask any PPM vendor about AI."
+title: 'How Kaizen PPM uses AI: it drafts, you decide'
+description: 'AI drafts a plan or a risk card, a person checks it, and rules set project health. Seven questions to ask any PPM vendor about AI, with our answers.'
 date: 2026-11-05
-category: "Project Management"
-tags: ["Kaizen PPM", "AI", "Copilot", "Dataverse", "PMO", "Project portfolio management"]
+updated: 2026-12-30
+category: Kaizen PPM
+tags: [Kaizen PPM, AI, PMO, Dataverse, Project portfolio management]
 author: "Abdul Basit"
 image: /blog/og/how-kaizen-ppm-uses-ai.png
 draft: false
 ---
 
-Most project and portfolio tools that add AI have a data problem. The schedule is real, but the risk register is half empty, status lives in a slide deck, and resourcing lives in someone's head. Put a language model on top of that and you get confident fiction: a fluent status summary that does not match the numbers.
+A status summary can read well and still not match the numbers. A draft plan can look finished when its lengths are only a guess. AI writes fluent text, so it is easy to trust it too much.
 
-Kaizen PPM is in a different position, and that changes what AI should do in it. This post explains the rule we use to decide where AI is allowed to operate, the roadmap that rule produces, and the questions we think every PMO should ask a PPM vendor about AI.
+**The short answer:** In Kaizen PPM version 1.9, AI drafts and a person decides. It can draft a plan from a description, or a risk or issue card from one sentence. It never sets the health of a project, and its drafts are saved only when a person saves them. Our AI is optional and off at the start.
 
-## Why AI lands well in a PPM tool built on Dataverse
+## What the AI drafts
 
-AI is only as good as the records behind it. In Kaizen PPM, the things AI needs are already captured as structured, related records in your own Dataverse:
+There are two helpers. Both can use Claude, the AI from Anthropic. For that, your company needs its own key from Anthropic, which is a secret code linked to your paid account.
 
-| What AI needs to know | Where it already lives |
-|---|---|
-| What was promised vs what is happening | Baselines vs the current schedule |
-| What it was meant to cost vs what it costs | Budget, forecast and actuals |
-| What is going wrong, and how badly | Scored risks and issues |
-| What was reported, and when | Dated status updates across four health dimensions |
-| Who is committed to what | Resource requests, assignments and timesheets |
-| What we learned last time | Lessons learned, decisions and change requests |
-| What the organisation is trying to achieve | Weighted strategic goals |
+- **Projects**, then **Plan assistant**: describe a project and get a draft plan. Further steps can draft entries for the project log, such as risks, and match roles and skills. For a new project the AI can also suggest a program or portfolio, if an administrator allows their names to be sent.
+- **Projects**, then **Tell the app**: type one sentence and get a card for a new risk or issue.
 
-So the opportunity is not "add a chatbot". It is closing the gap between data the system already holds and the human work of turning that data into a narrative, a judgement or a decision. Writing the status report, spotting the project about to slip, remembering who is good at what: that is where PMO time actually goes.
+![A draft plan in the Plan assistant, with a note that AI wrote it, a list of what the AI assumed and a table of tasks with days and dates](../../assets/ppm/plan-assistant-draft.png)
 
-## The test every AI feature has to pass
+*Fig. 1. A draft plan. The screen says that AI wrote it and that nothing is saved yet.*
 
-Power BI is a useful comparison. In the early 2010s it made data easier to look at. Today people open a report to decide something. The charts did not go away; they stopped being the point.
+Look at **What the AI assumed**. These are the points to check first. You can change, add and delete rows. The app works out the dates, but the lengths in days are the AI's guess. It does not learn them from your past projects.
 
-It would be easy to fill a PPM roadmap with Copilot for its own sake: a chat box on every form. So every AI idea in Kaizen PPM has to pass one question:
+![A card for a new risk with project, title, likelihood, consequence and due date filled in, a note that the score is high, and a Save button](../../assets/ppm/tell-the-app-check.png)
 
-> **Does a project manager or PMO make a different, faster or better-evidenced decision because this exists?**
+*Fig. 2. A risk card in Tell the app. Nothing is saved before you press Save.*
 
-Anything that fails that test is decoration, however good the demo looks.
+Look at the small lines that begin with **You said**. They show which of your words the app used.
 
-## The value ladder: where AI is allowed to operate
+## Rules and people set the health
 
-Every AI feature in Kaizen PPM sits on one of four rungs. AI stops before the last one.
+Health is the colour of a project: On Track, At Risk or Off Track. In Kaizen PPM, fixed rules work it out from the finish date, the cost and the open high risks. Open issues do not count.
 
-1. **Capture: less typing.** You enter the data, with AI assisting. Drop a project charter on the form and review suggested values instead of retyping them.
-2. **Surface: plain-language answers.** You ask, AI retrieves. "Which of my projects are over budget and slipping?" is answered from live records.
-3. **Interpret: AI explains, it never sets.** Health, slippage and variance are calculated by ordinary, transparent rules. AI turns the result into a sentence a busy PM can read in five seconds, and cites the records behind it.
-4. **Decide: always a human.** AI can propose and rank options. A person chooses, and a person approves before anything is committed.
+Open a project and click its health in the bar at the top. The box **Why** shows the reasons.
 
-Rung 3 is where most of the value lives, and it carries the most important rule in the product: **AI never sets a project's health.** If a persuasive AI narrative could overwrite what the numbers say, it would undermine the very control a PMO bought the tool for.
+![The health of a project shows Off Track, and a box lists three reasons: two open high risks, a later finish date and a higher expected cost](../../assets/ppm/why-off-track-close.png)
 
-## The roadmap, in four waves
+*Fig. 3. The reasons come from the rules. No AI writes them.*
 
-The ladder shapes the order we build things in. Autonomy increases only as features earn trust.
+A project manager can also choose **Set by hand** and must then write a reason. That health stays until somebody chooses **Back to automatic**. AI cannot write the health. A risk that you save from an AI draft counts like any other risk, so the rules may then change the colour. The card in Fig. 2 says so before you save.
 
-### Wave 0: turn on what Microsoft already ships
+## Seven questions to ask any PPM vendor about AI
 
-The first wave is deliberately not ours to build. Microsoft now ships capabilities that cover a real slice of this roadmap as configuration:
+Ask every vendor these questions, and ask us too. Here are our answers.
 
-- **Form fill assistance**: suggested values for blank fields, including from a document you drop on the form. Nothing is saved until the user accepts it.
-- **Microsoft 365 Copilot chat inside the app**: natural-language questions without learning views and filters.
-- **App forms inside Microsoft 365 Copilot chat**: a sponsor can approve a proposal, or a delivery lead can post a status update, without ever opening the app.
+**1. Who calculates project health: rules or the model?**
+Rules, or a person by hand with a reason. The model does not calculate it or write it.
 
-That last one matters most. The hardest audience for any PPM tool is the person who will not log in: the sponsor who owes a decision, the executive who wants one number. This reaches them where they already work.
+**2. Does every AI answer cite the records it used?**
+No. Our AI drafts from the text you type and, in later steps, from parts of the draft and some company lists. It does not cite or link records. You also cannot ask it questions about your projects.
 
-Two honest caveats. Some of these features are in preview and follow Microsoft's release schedule, not ours. And they need a Power Apps premium (or Dynamics 365) licence per user, so for some organisations "just turn it on" is a licensing conversation first.
+**3. Is AI limited by the user's rights? Could it reveal cost rates or HR data?**
+The PMO and administrators may use the Plan assistant's AI, and project managers only if an administrator allows it. An administrator decides who may use **Tell the app**. With your own key, the app adds no costs, rates or lists of people to a request. Records are saved with your own rights. We have not yet tried this with a project manager's sign-in.
 
-### Wave 1: assist
+**4. Can AI write to records without a person approving?**
+No. A person presses **Create the project**, **Save into this project** or **Save**. A new project made with AI help gets a line in its description: "Drafted with AI on", the date, "Checked by" and the name. Saved risks and issues carry no AI mark, and a draft saved into an existing project adds no such line.
 
-- **Status report drafting.** The first thing we build. It reads what actually changed since the last report (schedule movement, budget vs forecast vs actual, new or escalated risks, issues, approved changes) and drafts the narrative. It explains the health ratings the system already calculated; it does not propose them. The PM edits and submits, and their edits are the record.
-- **Portfolio Q&A.** Plain-language questions over live records, with links back to them.
-- **Intake triage.** When an idea or proposal comes in, it flags near-duplicates, suggests a portfolio and category, and lists what the review board will ask for.
+**5. Where does our data go, and is it used for training?**
+Without a key, nothing goes to Anthropic. With a key, the text you send to the AI leaves your Microsoft environment and goes to Anthropic. The app first hides what it can find, such as known names, email addresses and amounts of money. This is not complete, so read what will be sent. We cannot promise what Anthropic does with the text, training included. Check their terms and sign the data agreement that your company needs.
 
-Status reporting comes first because it is the biggest recurring time cost in most PMOs, the data is entirely in the system, the output is draft-and-approve by nature, and under deadline pressure narratives tend to get copied from last period until they quietly stop matching the numbers.
+**6. Can we switch each AI feature off, per environment?**
+Our two helpers send nothing to Anthropic in an environment without a key. **Tell the app** also stays off until an administrator ticks who may use it. The Plan assistant has no such tick: with a key, the PMO and administrators can use its AI. It also has an older route through Microsoft AI prompts, which can draft a plan or a status report. This route is off, it hides much less before sending, and we have not tried it with the real service. The app also switches on some Microsoft settings for form filling and Copilot. We built nothing on them, have not tried them and have not documented how to switch them off.
 
-### Wave 2: anticipate
+**7. Which features are preview, and which licences do they need?**
+This is a first, small version of our AI, tried in our test environment as administrator only. Each person who opens the app needs a Microsoft licence for premium Power Apps, such as Power Apps Premium. Anthropic bills you for the AI. At the start the app allows 2 US dollars per person per week and 100 US dollars per company per month. An administrator can change these limits.
 
-- **Delivery early warning.** A ranked watchlist of projects likely to miss their date or budget, naming the signals behind each score: baseline variance widening, milestones repeatedly pushed, critical issues left open, key people over-committed. It starts rules-based, so it is explainable on day one and works before there is history to learn from.
-- **Skills from delivery history.** Skills-based staffing tools usually fail the same way: skills are self-reported once and never updated, so the matching gets confidently wrong. Kaizen PPM can propose skill updates from the work people have actually delivered, and flag skills that have not been used in years. The person or their manager confirms every change.
-- **Estimate assist.** A realistic range for a task or project based on how long similar work really took, with the sample size shown. A range with its evidence, never a single confident number.
+If a vendor cannot answer these clearly, wait before you rely on the AI.
 
-### Wave 3: act
+## What it does not do
 
-- **Scenario and replan.** "We lose two engineers for six weeks, what happens?" becomes ranked recovery options with their trade-offs. The PM chooses and applies.
-- **Portfolio funding advisor.** Given a budget, delivery capacity and weighted strategic goals, it proposes which proposals to fund and shows what each alternative costs in strategic value. A recommendation to the governance board, never an approval.
+- It does not forecast which projects will be late.
+- It does not choose people. It can suggest roles, and a person picks who does the work.
+- It does not change an existing plan. It drafts plans only for new projects and for projects without tasks.
+- It has no open chat window of its own. Each AI step has one fixed job.
+- It can be wrong. Check every draft before you save it.
 
-## The trust rules behind every feature
+## Ideas, not promises
 
-These apply to every wave, from the first release:
+We have some ideas for later: asking about your projects in plain language, a status report draft with your own key, noticing when a new idea is almost the same as an older one, and a range for how long a task may take, based on finished work. None of this is built. We give no date and no promise. Tell us which one you would use.
 
-- **Explainable by default.** Every AI output shows what produced it. If we cannot explain an output, we do not ship it.
-- **Security-trimmed to the user.** AI sees only what the person asking may see. A summary must never become a side channel that leaks a pay rate to someone who cannot open that record.
-- **A person approves every write.** AI drafts, proposes, ranks and flags. Nothing is committed to a governance record unattended.
-- **Grounded in your own data, which stays yours.** Answers come from your Dataverse records inside your Microsoft 365 tenant, and your data is not used to train shared models.
-- **Auditable.** AI-assisted content is marked as such, so a year later an assurance review can answer "did a person write this?"
-- **Every feature has an off switch,** per environment and per feature. Adopting none of it is a supported configuration.
+## Try it with your own plan
 
-## What we will deliberately not build
+Take one project that you know well and compare the draft with your own plan. [Request a demo](/contact/?topic=Kaizen%20PPM%20demo) or read more about [the AI in Kaizen PPM](/products/kaizen-ppm/#ai).
 
-- AI that sets project health
-- Agents that write to governance records without a person approving
-- A general-purpose chatbot with no grounding in your data
-- Training shared models on customer data
-- Automated staffing decisions. Staffing has career consequences; the product shows its reasoning so people decide better, not so it decides for them
-
-## Questions to ask any PPM vendor about AI
-
-Whether or not you choose Kaizen PPM, these questions separate useful AI from demos:
-
-1. **Who calculates project health: rules or the model?** If the model sets it, how do you audit it?
-2. **Does every AI answer cite the records it used?**
-3. **Is AI security-trimmed to the user?** Could a summary reveal cost rates or HR data the user cannot open directly?
-4. **Can AI write to records without a person approving?**
-5. **Where does our data go, and is it used for training?**
-6. **Can we switch each AI feature off, per environment?**
-7. **Which features are preview, and which licences do they need?**
-
-If a vendor cannot answer these clearly, the AI is a demo, not a capability.
-
----
-
-*Want to see how this works on your own projects? Explore [Kaizen PPM](/products/kaizen-ppm/) and its [AI roadmap](/products/kaizen-ppm/#ai-roadmap), or [book a demo](/contact/?topic=Kaizen%20PPM%20demo).*
+*The projects, people and amounts in the pictures are made up. The screens are from Kaizen PPM 1.9.*

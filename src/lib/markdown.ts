@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 import { certifications } from '../data/certifications';
 import { SITE } from '../config';
 import { services, type Faq, type Service } from '../data/services';
-import { PPM, capabilities, ladder, aiWaves, aiNever, ownership, migrationSources, ppmFaqs } from '../data/ppm';
+import { PPM, questions, capabilities, aiToday, aiLater, aiNever, ownership, migrationSources, migrationNotes, knowFirst, ppmFaqs } from '../data/ppm';
 import { homeFaqs } from '../data/faq';
 import { steps, principles } from '../data/home';
 import { kits, kitSteps, kitFaqs } from '../data/tools';
@@ -16,23 +16,31 @@ const u = (path: string) => `${SITE.url}${path}`;
 const faqMd = (faqs: Faq[]) => faqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n');
 const contactLine = `Contact: ${SITE.email} · ${SITE.phones.map((p) => p.display).join(' · ')} · ${u('/contact/')}`;
 
-export const homeMd = () => `# ${SITE.name}: AI agents and Copilot on the Microsoft stack
+export const homeMd = () => `# ${PPM.name}: project and portfolio management in your own Microsoft environment
 
-> ${SITE.description}
+> ${PPM.definition}
 
-KaizenAI builds AI agents, rolls out Copilot and Cowork, and implements Dynamics 365 and the Power Platform, all on secure Azure foundations.
+${PPM.name} is made by ${SITE.name}. ${PPM.intro} [Everything about ${PPM.name}](${u(PPM.path)}).
 
 - Founder: ${SITE.founder}
 - Works: ${SITE.workMode} (home base: ${SITE.location})
 - ${contactLine}
 
-## Services
+## Questions ${PPM.name} answers
+
+${questions.map((x) => `- **${x.q}** ${x.a} (${x.where})`).join('\n')}
+
+## ${ownership.title}
+
+${ownership.lead}
+
+${ownership.points.map((o) => `- **${o.title}.** ${o.body}`).join('\n')}
+
+${ownership.note}
+
+## Microsoft and AI services
 
 ${services.map((s) => `- [${s.title}](${u(`/services/${s.slug}/`)}): ${s.short}`).join('\n')}
-
-## Product: ${PPM.name}
-
-${PPM.definition} [Learn more](${u(PPM.path)}).
 
 ## How we work
 
@@ -111,19 +119,41 @@ Provider: ${SITE.name}, ${SITE.workMode.toLowerCase()}. ${contactLine}
 Page: ${u(`/services/${s.slug}/`)}
 `;
 
-export const ppmMd = () => `# ${PPM.name}: project & portfolio management on Microsoft Dataverse
+export const ppmMd = () => `# ${PPM.name}: project and portfolio management on Microsoft Dataverse
 
 > ${PPM.definition}
 
 ${PPM.intro}
 
-- Data stays 100% inside your own Microsoft 365 tenant
-- 10 capability areas, from idea to closure
-- Native Dataverse security, Power BI and Teams
-
 ## What does Kaizen PPM include?
 
 ${capabilities.map((c) => `- **${c.title}**: ${c.body}`).join('\n')}
+
+## Coming from Microsoft Project or Project Online?
+
+The Migration Tool reads your plans and shows what it found before anything is saved.
+
+${migrationSources.map((m) => `- **${m.name}**: ${m.how}`).join('\n')}
+
+What comes along: ${migrationNotes.comes}
+
+What does not: ${migrationNotes.stays}
+
+## How does Kaizen PPM use AI?
+
+The AI takes typing away from you. It is off until you switch it on, and the app works without it.
+
+${aiToday.map((l) => `- **${l.title}** (${l.who}): ${l.body}`).join('\n')}
+
+### What the AI does not do
+
+${aiNever.map((n) => `- ${n}`).join('\n')}
+
+### Ideas for later
+
+Not built, not promised, no dates.
+
+${aiLater.map((n) => `- ${n}`).join('\n')}
 
 ## ${ownership.title}
 
@@ -133,29 +163,9 @@ ${ownership.points.map((o) => `- **${o.title}.** ${o.body}`).join('\n')}
 
 ${ownership.note}
 
-## How does Kaizen PPM use AI?
+## What you should know first
 
-Kaizen PPM is being extended with Microsoft Copilot and Cowork. AI helps you get data in and answers out, and explains the numbers. It never quietly sets a project's health or makes the call for you.
-
-${ladder.map((l, i) => `${i + 1}. **${l.rung}** (${l.who}): ${l.body}`).join('\n')}
-
-AI features are rolling out in waves. Each one is security-trimmed to the user, labelled when AI-assisted, and can be switched off per environment.
-
-## AI roadmap
-
-A direction, not a dated commitment. Wave 0 depends on Microsoft's own release schedule.
-
-${aiWaves.map((w) => `### ${w.wave}: ${w.name} (${w.posture})\n\n${w.items.map((i) => `- ${i}`).join('\n')}`).join('\n\n')}
-
-### What we deliberately will not do
-
-${aiNever.map((n) => `- ${n}`).join('\n')}
-
-## Leaving Project Online or Planner?
-
-Every record in Kaizen PPM can carry its source-system lineage: where it came from, its original ID and when it last synced. Supported sources:
-
-${migrationSources.map((m) => `- ${m}`).join('\n')}
+${knowFirst.map((k) => `- **${k.title}**: ${k.body}`).join('\n')}
 
 ## Frequently asked questions
 
@@ -263,6 +273,8 @@ Topics we can help with: ${[...services.map((s) => s.title), 'Kaizen PPM demo'].
  */
 const PKT_OFFSET_MS = 5 * 60 * 60 * 1000;
 export function isPublished(data: { draft: boolean; date: Date }) {
+  // PREVIEW_FUTURE=1 shows articles before their date, for a local preview only.
+  if (process.env.PREVIEW_FUTURE === '1') return !data.draft;
   return !data.draft && data.date.getTime() - PKT_OFFSET_MS <= Date.now();
 }
 
@@ -270,11 +282,21 @@ export async function publishedPosts() {
   return (await getCollection('blog', ({ data }) => isPublished(data))).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+type Post = Awaited<ReturnType<typeof publishedPosts>>[number];
+
+/** Up to three articles to read next: same category first, then shared tags, then newest. */
+export function relatedPosts(post: Post, posts: Post[], n = 3) {
+  const own = new Set(post.data.tags.map((x) => x.toLowerCase()));
+  const score = (p: Post) =>
+    (p.data.category === post.data.category ? 10 : 0) + p.data.tags.filter((x) => own.has(x.toLowerCase())).length;
+  return posts.filter((p) => p.id !== post.id && score(p) > 0).sort((a, b) => score(b) - score(a)).slice(0, n);
+}
+
 export const blogIndexMd = async () => {
   const posts = await publishedPosts();
   return `# KaizenAI Blog
 
-Practical, no-hype notes on AI agents, Copilot, Dynamics 365, Power Platform and DevSecOps.
+How Kaizen PPM works, with screenshots, and practical notes on AI agents, Copilot, Dynamics 365, Power Platform and DevSecOps.
 
 ${posts.map((p) => `- [${p.data.title}](${u(`/blog/${p.id}/`)}) (${p.data.date.toISOString().slice(0, 10)}): ${p.data.description}`).join('\n')}
 `;
@@ -287,7 +309,7 @@ export const postMd = (p: Awaited<ReturnType<typeof publishedPosts>>[number]) =>
 By ${p.data.author} · Published ${p.data.date.toISOString().slice(0, 10)}${p.data.updated ? ` · Updated ${p.data.updated.toISOString().slice(0, 10)}` : ''} · Category: ${p.data.category}
 Source: ${u(`/blog/${p.id}/`)}
 
-${(p.body ?? '').trim().replace(/!\[([^\]]*)\]\(\.\.\/\.\.\/assets\/[^)]+\)/g, (_m, alt) => (p.data.image ? `![${alt}](${SITE.url}${p.data.image})` : '')).replace(/\]\(\//g, `](${SITE.url}/`)}
+${(p.body ?? '').trim().replace(/!\[([^\]]*)\]\(\.\.\/\.\.\/assets\/[^)]+\)/g, '[Picture: $1]').replace(/\]\(\//g, `](${SITE.url}/`)}
 `;
 
 export const markdownResponse = (body: string) =>

@@ -22,6 +22,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Text for the share picture. */
+  imageAlt?: string;
   type?: 'website' | 'article';
   /** Path of the Markdown version of this page, e.g. '/services/ai-agents.md'. */
   markdown?: string;
@@ -38,6 +40,7 @@ const {
   title,
   description = SITE.description,
   image = '/og-image.png',
+  imageAlt,
   type = 'website',
   markdown,
   schema = [],
@@ -53,7 +56,7 @@ const tx = t(lang);
 // Add the brand suffix only while the title stays short enough for search results.
 const fullTitle = title
   ? title.includes(SITE.name) || title.length + SITE.name.length + 3 > 68 ? title : `${title} | ${SITE.name}`
-  : `${SITE.name}: AI Agents, Copilot & Dynamics 365 Experts`;
+  : `Kaizen PPM: Project Online Alternative | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const ld = graph(...schema);
@@ -94,7 +97,7 @@ const isContact = /\/(contact|kontakt)\//.test(Astro.url.pathname);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${SITE.name}: ${SITE.tagline}`} />
+    <meta property="og:image:alt" content={imageAlt ?? `${SITE.name}: ${SITE.tagline}`} />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />

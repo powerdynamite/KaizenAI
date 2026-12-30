@@ -6,7 +6,7 @@ export const SITE = {
   url: 'https://kaizenai.systems',
   tagline: 'Better every day, with Microsoft and AI.',
   description:
-    'KaizenAI is a remote-first Microsoft consultancy: AI agents, Copilot & Cowork, Dynamics 365, Power Platform, Power BI & Fabric and Kaizen PPM, at fixed prices.',
+    'KaizenAI makes Kaizen PPM, project and portfolio management in your own Microsoft environment. We also build AI agents, Dynamics 365 and Power Platform solutions.',
   founder: 'Abdul Basit',
   // Home base: shown only on detail pages (About, Contact) and in structured data.
   location: 'Lahore, Punjab, Pakistan',
@@ -56,9 +56,9 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: '/services/', label: 'Services' },
-  { href: '/packages/', label: 'Packages' },
   { href: '/products/kaizen-ppm/', label: 'Kaizen PPM' },
-  { href: '/experience/', label: 'Our work' },
+  { href: '/packages/', label: 'Packages' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/services/', label: 'Services' },
   { href: '/about/', label: 'About' },
 ];

@@ -1,5 +1,6 @@
 ---
 title: 'What is Microsoft 365 Copilot Cowork? A practical guide for business leaders'
+seoTitle: "What Is Microsoft 365 Copilot Cowork?"
 description: 'Copilot Cowork turns Copilot from a chat assistant into something that finishes multi-step work. What it is, what it costs, how it is governed, and how to start.'
 date: 2026-11-01
 category: Copilot

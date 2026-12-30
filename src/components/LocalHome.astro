@@ -9,7 +9,7 @@ import Kanji from './Kanji.astro';
 import Certifications from './Certifications.astro';
 import AskBand from './AskBand.astro';
 import { Image } from 'astro:assets';
-import gantt from '../assets/ppm/the-interactive-gantt.png';
+import schedule from '../assets/ppm/schedule.png';
 import { HOME } from '../i18n/home';
 import { langInfo } from '../i18n/strings';
 import { faqPage } from '../lib/schema';
@@ -47,12 +47,32 @@ const go = '→'; // mirrored by CSS in right-to-left
     </div>
   </section>
 
-  <Certifications lang={lang} />
+  <section class="section section--tint" id="ppm">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="label"><b>01</b>{h.ppmLabel}</span>
+          <h2 class="side-h" dir="ltr">{h.ppmTitle}</h2>
+        </div>
+        <div>
+          <p class="definition">{h.ppmText}</p>
+          <ul class="points">{h.ppmPoints.map((p) => <li>{p}</li>)}</ul>
+          <div class="actions">
+            <a class="btn" href="/products/kaizen-ppm/" hreflang="en">{h.ppmLink} <span class="arr">{go}</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="figure product-shot">
+        <Image src={schedule} alt={h.ppmShot} widths={[800, 1280, 1920, 2560]} sizes="(max-width: 1240px) 100vw, 1144px" />
+        <figcaption>{h.ppmShot}</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="section" id="services">
     <div class="container split">
       <div>
-        <span class="label"><b>01</b>{h.servicesLabel}</span>
+        <span class="label"><b>02</b>{h.servicesLabel}</span>
         <h2 class="side-h">{h.servicesTitle}</h2>
         <p class="side-p">{h.servicesNote}</p>
       </div>
@@ -71,28 +91,9 @@ const go = '→'; // mirrored by CSS in right-to-left
     </div>
   </section>
 
-  <AskBand lang={lang} />
+  <Certifications lang={lang} />
 
-  <section class="section section--tint" id="ppm">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="label"><b>02</b>{h.ppmLabel}</span>
-          <h2 class="side-h" dir="ltr">{h.ppmTitle}</h2>
-        </div>
-        <div>
-          <p class="definition">{h.ppmText}</p>
-          <ul class="points">{h.ppmPoints.map((p) => <li>{p}</li>)}</ul>
-          <div class="actions">
-            <a class="btn" href="/products/kaizen-ppm/" hreflang="en">{h.ppmLink} <span class="arr">{go}</span></a>
-          </div>
-        </div>
-      </div>
-      <figure class="figure product-shot">
-        <Image src={gantt} alt="Kaizen PPM Gantt" widths={[800, 1280, 1918]} sizes="(max-width: 1240px) 100vw, 1144px" />
-      </figure>
-    </div>
-  </section>
+  <AskBand lang={lang} />
 
   <section class="section" id="work">
     <div class="container split">

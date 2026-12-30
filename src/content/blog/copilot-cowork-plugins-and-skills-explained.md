@@ -1,5 +1,6 @@
 ---
 title: 'Copilot Cowork plugins and skills, explained (and how to build your own)'
+seoTitle: "Copilot Cowork Plugins and Skills Explained"
 description: 'Plugins connect Copilot Cowork to your business systems, and skills teach it your way of working. How they are packaged, deployed and secured.'
 date: 2026-11-01
 category: Copilot

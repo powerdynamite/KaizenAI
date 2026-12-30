@@ -1,33 +1,37 @@
 ---
 import { SITE } from '../config';
 import Certifications from '../components/Certifications.astro';
-import AskBand from '../components/AskBand.astro';
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import Faqs from '../components/Faqs.astro';
 import Logo from '../components/Logo.astro';
 import Kanji from '../components/Kanji.astro';
 import { Image } from 'astro:assets';
-import gantt from '../assets/ppm/the-interactive-gantt.png';
+import homeShot from '../assets/ppm/home.png';
+import schedule from '../assets/ppm/schedule.png';
+import peopleShot from '../assets/ppm/resource-heatmap-close.png';
 import { services } from '../data/services';
-import { PPM, capabilities } from '../data/ppm';
+import { PPM, questions, ownership, migrationSources } from '../data/ppm';
+import { packages } from '../data/packages';
 import { homeFaqs } from '../data/faq';
 import { steps, principles } from '../data/home';
 import { faqPage } from '../lib/schema';
 import { publishedPosts } from '../lib/markdown';
-import { useCases } from '../data/experience';
-const featured = ['timesheet-compliance-agent', 'portfolio-in-plain-language', 'service-desk-ticket-handling'].map((k) => useCases.find((u) => u.slug === k)!);
-
-const posts = (await publishedPosts()).slice(0, 3);
+const all = await publishedPosts();
+const has = (id: string) => all.some((p) => p.id === id);
+// Kaizen PPM articles first, then the newest others, six in total.
+const own = all.filter((p) => p.data.category === PPM.name);
+const posts = [...own, ...all.filter((p) => p.data.category !== PPM.name)].slice(0, 6);
+const deploy = packages.find((p) => p.id === 'kaizen-ppm-deployment');
 const roman = ['i.', 'ii.', 'iii.'];
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 ---
 <Base markdown="/index.md" alternates="home" schema={[faqPage(homeFaqs, '/')]}>
   <section class="hero">
     <div class="container">
-      <span class="label">A Microsoft &amp; AI practice · Remote-first, working worldwide</span>
+      <span class="label">Kaizen PPM · Project and portfolio management</span>
       <div class="hero-top">
-        <h1>AI agents and Copilot, built on the Microsoft stack <em>you already run.</em></h1>
+        <h1>Your projects, people and money in one place. <em>Yours.</em></h1>
         <div class="hero-mark" aria-hidden="true">
           <Logo variant="open" size={132} wordmark={false} />
           <Kanji height={26} class="hero-kanji" />
@@ -37,43 +41,44 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 
       <div class="hero-foot">
         <div>
           <p class="lead">
-            KaizenAI builds AI agents, rolls out Copilot and Cowork, and implements Dynamics 365 and the
-            Power Platform on secure Azure foundations. We start small and improve a little every week.
+            Kaizen PPM is for teams that planned in Microsoft Project or Project Online. Plans, people, hours, costs
+            and risks are in one app, and the app runs in your own Microsoft environment.
           </p>
           <div class="actions">
-            <a href="/contact/" {...(SITE.bookingUrl ? { href: SITE.bookingUrl, target: '_blank', rel: 'noopener', 'data-booking': SITE.bookingUrl } : {})} class="btn">Book a free consultation <span class="arr">→</span></a>
-            <a href="/packages/" class="link-arrow">See fixed-price packages</a>
-            <a href="/products/kaizen-ppm/" class="link-arrow">See Kaizen PPM</a>
+            <a href="/contact/?topic=Kaizen%20PPM%20demo" class="btn">Request a demo <span class="arr">→</span></a>
+            <a href={PPM.path} class="link-arrow">See what it does</a>
           </div>
         </div>
         <dl class="dl index">
-          <dt>Practice</dt><dd>{services.map((s) => s.title).join(' · ')}</dd>
-          <dt>Product</dt><dd><a href={PPM.path}>Kaizen PPM</a>, portfolio management on Dataverse</dd>
-          <dt>Model</dt><dd>Results as a Service: an agreed result at a fixed price</dd>
-          <dt>Works</dt><dd>Remote-first, with clients worldwide</dd>
-          <dt>Replies</dt><dd>Within one working day</dd>
+          <dt>For</dt><dd>Project managers, resource managers and the PMO</dd>
+          <dt>Runs in</dt><dd>Your own Power Platform and Dataverse</dd>
+          <dt>Price</dt><dd>{deploy ? <a href={`/packages/#${deploy.id}`}>From ${deploy.price.toLocaleString('en-US')}, one time, not per user</a> : 'One time, not per user'}</dd>
+          <dt>Brings in</dt><dd>{migrationSources.slice(0, 2).map((m) => m.name).join(' and saved ')} plans, Excel, CSV</dd>
+          <dt>AI</dt><dd>Optional, with your own key. A person checks everything</dd>
         </dl>
       </div>
+      <figure class="figure product-shot">
+        <a href={PPM.path}><Image src={homeShot} alt="Home page of Kaizen PPM: the menu on the left, and the projects, tasks and risks that need attention today" widths={[800, 1280, 1920, 2560]} sizes="(max-width: 1240px) 100vw, 1144px" loading="eager" /></a>
+        <figcaption>Fig. 1. The home page of Kaizen PPM. The projects, people and amounts in our pictures are made up.</figcaption>
+      </figure>
     </div>
   </section>
-
-  <Certifications />
 
   <section class="section">
     <div class="container split">
       <div>
-        <span class="label"><b>01</b>Services</span>
-        <h2 class="side-h">What we do</h2>
-        <p class="side-p">AI first, on Microsoft foundations that make it work in practice.</p>
-        <p class="side-note"><strong>Not sure which you need?</strong>Most projects combine two or three of these. Tell us the problem and we will map it. <br /><a href="/contact/" {...(SITE.bookingUrl ? { href: SITE.bookingUrl, target: '_blank', rel: 'noopener', 'data-booking': SITE.bookingUrl } : {})}>Book a free consultation →</a></p>
+        <span class="label"><b>01</b>Kaizen PPM</span>
+        <h2 class="side-h">Questions it answers</h2>
+        <p class="side-p">The ones people ask on a Monday morning.</p>
+        <p class="side-note"><a href={PPM.path}>Everything that is in it →</a></p>
       </div>
       <ol class="rows">
-        {services.map((s, i) => (
+        {questions.map((x, i) => (
           <li>
-            <a class="row-link" href={`/services/${s.slug}/`}>
+            <a class="row-link work" href={has(x.post) ? `/blog/${x.post}/` : PPM.path}>
               <span class="num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="title">{s.title}</span>
-              <span class="desc">{s.short}</span>
+              <span class="title">{x.q}</span>
+              <span class="desc">{x.a}<br /><span class="area">{x.where}</span></span>
               <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
@@ -82,45 +87,90 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 
     </div>
   </section>
 
-  <AskBand />
-
   <section class="section section--tint">
     <div class="container">
       <div class="split">
+        <div><span class="label"><b>02</b>A closer look</span></div>
         <div>
-          <span class="label"><b>02</b>Product</span>
-          <dl class="side-facts">
-            <div><dt>Runs on</dt><dd>Power Platform &amp; Dataverse</dd></div>
-            <div><dt>Your data</dt><dd>Stays in your Microsoft 365 tenant</dd></div>
-            <div><dt>Migrates from</dt><dd>Project Online, Planner, MS Project</dd></div>
-            <div><dt>AI</dt><dd>Copilot &amp; Cowork, human in the loop</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h2>Kaizen PPM</h2>
-          <p class="definition">Project and portfolio management that lives inside your own Dataverse, from first idea to closed project.</p>
-          <ol class="feature-list">
-            {capabilities.slice(0, 6).map((c) => (
-              <li><strong>{c.title}.</strong> <span class="muted">{c.body}</span></li>
-            ))}
-          </ol>
-          <div class="actions">
-            <a class="btn" href={PPM.path}>Explore Kaizen PPM <span class="arr">→</span></a>
-            <a class="link-arrow" href="/contact/?topic=Kaizen%20PPM%20demo">Request a demo</a>
-          </div>
+          <h2>It shows the delay, and the person behind it.</h2>
+          <p class="lead measure">On the left of a plan are the tasks, on the right the bars and links. The Resource Center shows the same work from the side of the people.</p>
         </div>
       </div>
-      <figure class="figure product-shot">
-        <Image src={gantt} alt="Kaizen PPM interactive Gantt chart with WBS grid, dependencies and milestones" widths={[800, 1280, 1918]} sizes="(max-width: 1240px) 100vw, 1144px" />
-        <figcaption>Fig. 1. The Kaizen PPM schedule view: WBS, dependencies, baselines, drag to reschedule.</figcaption>
-      </figure>
+      <div class="looks">
+        <figure class="figure">
+          <Image src={schedule} alt="Schedule in Kaizen PPM with tasks, bars, links and a thin line for the agreed plan under each bar" widths={[800, 1280, 1920, 2560]} sizes="(max-width: 1240px) 100vw, 1144px" />
+          <figcaption>Fig. 2. A project schedule. The thin line under each bar is the plan you agreed on.</figcaption>
+        </figure>
+        <figure class="figure">
+          <Image src={peopleShot} alt="Workload of the developers in percent by week in Kaizen PPM, red where a person has more than 100 percent" widths={[800, 1280, 1920, 2472]} sizes="(max-width: 1240px) 100vw, 1144px" />
+          <figcaption>Fig. 3. The developers are at 52% on average. Look at the red weeks: 145% and 167%.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container split">
       <div>
-        <span class="label"><b>03</b>Method</span>
+        <span class="label"><b>03</b>How you buy it</span>
+        <h2 class="side-h">{ownership.title}</h2>
+        {deploy && <p class="side-note"><strong>From ${deploy.price.toLocaleString('en-US')}, one time</strong>{deploy.duration}, with training.<br /><a href={`/packages/#${deploy.id}`}>See the package →</a></p>}
+      </div>
+      <div>
+        <p class="lead measure">{ownership.lead}</p>
+        <ol class="feature-list">
+          {ownership.points.map((o) => <li><strong>{o.title}.</strong> <span class="muted">{o.body}</span></li>)}
+        </ol>
+        <p class="small muted">{ownership.note}</p>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section section--tint">
+      <div class="container split">
+        <div>
+          <span class="label"><b>04</b>Blog</span>
+          <h2 class="side-h">Read how it works</h2>
+          <p class="side-p">Articles with screenshots, one topic at a time.</p>
+          <a href="/blog/" class="link-arrow">All articles</a>
+        </div>
+        <ol class="rows">
+          {posts.map((p) => (
+            <li>
+              <a class="row-link post" href={`/blog/${p.id}/`}>
+                <span class="num">{fmt(p.data.date)}</span>
+                <span class="title">{p.data.title}</span>
+                <span class="desc">{p.data.category}</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="label"><b>05</b>Also from us</span>
+        <h2 class="side-h">Microsoft and AI services</h2>
+        <p class="side-p">The same team builds agents, apps and integrations on the Microsoft stack.</p>
+        <p class="side-note"><a href="/experience/">See what we have delivered →</a><br /><a href="/packages/">See fixed-price packages →</a></p>
+      </div>
+      <ul class="svc">
+        {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a> <span class="muted">{s.short}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Certifications />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="label"><b>06</b>Method</span>
         <Kanji height={150} vertical class="method-kanji" />
         <p class="side-p">改善: kaizen, “change for the better”.</p>
       </div>
@@ -143,33 +193,10 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split">
-      <div>
-        <span class="label"><b>04</b>Selected work</span>
-        <h2 class="side-h">Recently delivered</h2>
-        <p class="side-p">AI agents and connectors running in real Microsoft 365, Dataverse and Atlassian environments.</p>
-        <p class="side-note"><a href="/experience/">See all nine use cases →</a></p>
-      </div>
-      <ol class="rows">
-        {featured.map((u, i) => (
-          <li>
-            <a class="row-link work" href={`/experience/#${u.slug}`}>
-              <span class="num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="title">{u.title}</span>
-              <span class="desc">{u.problem}<br /><span class="area">{u.area}</span></span>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <section class="section section--ink">
     <div class="container split">
       <div>
-        <span class="label"><b>05</b>Commitments</span>
+        <span class="label"><b>07</b>Commitments</span>
         <h2 class="side-h">What you can hold us to</h2>
         <p class="side-p">The principles behind every engagement.</p>
       </div>
@@ -184,33 +211,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 
     </div>
   </section>
 
-  {posts.length > 0 && (
-    <section class="section">
-      <div class="container split">
-        <div>
-          <span class="label"><b>06</b>Journal</span>
-          <h2 class="side-h">Notes on AI and Microsoft</h2>
-          <a href="/blog/" class="link-arrow">All articles</a>
-        </div>
-        <ol class="rows">
-          {posts.map((p) => (
-            <li>
-              <a class="row-link post" href={`/blog/${p.id}/`}>
-                <span class="num">{fmt(p.data.date)}</span>
-                <span class="title">{p.data.title}</span>
-                <span class="desc">{p.data.category}</span>
-                <span class="go" aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )}
-
   <Faqs faqs={homeFaqs} title="Questions people ask us" />
 
-  <CTA />
+  <CTA title="See it with your own plans." body="Send us one plan you know well. We bring it in and walk you through it, so you see your own work and not a sales demo." />
 </Base>
 
 <style>
@@ -231,7 +234,14 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 
   .feature-list li { break-inside: avoid; padding: 14px 0 14px 2.4rem; border-top: 1px solid var(--rule); position: relative; counter-increment: f; }
   .feature-list li::before { content: counter(f, decimal-leading-zero); position: absolute; left: 0; top: 16px; font-family: var(--display); font-weight: 700; font-size: 0.78rem; color: var(--accent); }
   .feature-list strong { font-weight: 500; color: var(--heading); }
-  .product-shot { margin-top: clamp(48px, 7vw, 88px); }
+  .product-shot { margin-top: clamp(40px, 6vw, 72px); }
+  .looks { display: grid; gap: clamp(40px, 6vw, 72px); margin-top: clamp(32px, 5vw, 56px); }
+  .small { font-size: 0.9rem; }
+  .svc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .svc li { display: grid; grid-template-columns: 14rem 1fr; gap: 4px 32px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .svc a { font-family: var(--display); font-weight: 600; color: var(--heading); text-decoration: none; }
+  .svc a:hover { color: var(--accent); }
+  @media (max-width: 760px) { .svc li { grid-template-columns: 1fr; } }
 
   :global(.method-kanji) { color: var(--vermilion); display: block; margin: 8px 0 18px; }
   .method { margin-top: 48px; grid-template-columns: repeat(3, 1fr); }

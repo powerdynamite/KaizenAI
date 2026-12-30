@@ -1,6 +1,6 @@
 ---
 title: "Power BI or Microsoft Fabric: which do you actually need?"
-description: "Power BI is for reports. Fabric is the data platform underneath. A practical guide to when Power BI alone is enough, the signs you have outgrown it, and how Dynamics 365 and Dataverse data fit in."
+description: "Power BI is for reports, Fabric is the data platform underneath. When Power BI alone is enough, and the signs that you have outgrown it."
 date: 2026-11-12
 category: "Data & Analytics"
 tags: ["Power BI", "Microsoft Fabric", "Dataverse", "Dynamics 365", "Data analytics", "Copilot"]

@@ -470,5 +470,188 @@
       1500
     ],
     "out": "docs/brand/linkedin/posts/2027-01-11-copilot-permissions.png"
+  },
+  {
+    "id": "project-online-is-gone-where-do-projects-live",
+    "kind": "shot",
+    "out": "public/blog/og/project-online-is-gone-where-do-projects-live.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Project Online is gone. Where do your <em>projects live</em> now?",
+    "shot": "src/assets/ppm/home.png",
+    "zoom": 900,
+    "x": 0,
+    "y": 0,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "one-supplier-is-late-what-else-moved",
+    "kind": "shot",
+    "out": "public/blog/og/one-supplier-is-late-what-else-moved.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "One supplier is late. What else <em>just moved?</em>",
+    "shot": "src/assets/ppm/schedule.png",
+    "zoom": 1350,
+    "x": 700,
+    "y": 325,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "team-is-35-percent-busy-one-person-at-145",
+    "kind": "shot",
+    "out": "public/blog/og/team-is-35-percent-busy-one-person-at-145.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "The team is 35% busy. Why is one person at <em>145%?</em>",
+    "shot": "src/assets/ppm/resource-heatmap-close.png",
+    "zoom": 1050,
+    "x": 0,
+    "y": 0,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "over-budget-since-when",
+    "kind": "shot",
+    "out": "public/blog/og/over-budget-since-when.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Over budget. <em>Since when?</em>",
+    "shot": "src/assets/ppm/cost-table.png",
+    "zoom": 1250,
+    "x": 230,
+    "y": 90,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "friday-4-pm-where-did-the-week-go",
+    "kind": "shot",
+    "out": "public/blog/og/friday-4-pm-where-did-the-week-go.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Friday, 4 p.m. Where did <em>the week</em> go?",
+    "shot": "src/assets/ppm/timesheet.png",
+    "zoom": 1500,
+    "x": 48,
+    "y": 75,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "is-your-risk-list-asleep",
+    "kind": "shot",
+    "out": "public/blog/og/is-your-risk-list-asleep.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Is your <em>risk list</em> asleep?",
+    "shot": "src/assets/ppm/project-log-risks.png",
+    "zoom": 900,
+    "x": 20,
+    "y": 430,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "who-decided-to-start-this-project",
+    "kind": "shot",
+    "out": "public/blog/og/who-decided-to-start-this-project.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Who decided to <em>start</em> this project?",
+    "shot": "src/assets/ppm/proposal.png",
+    "zoom": 1100,
+    "x": 40,
+    "y": 85,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "which-project-needs-you-today",
+    "kind": "shot",
+    "out": "public/blog/og/which-project-needs-you-today.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Which project <em>needs you</em> today?",
+    "shot": "src/assets/ppm/executive-dashboard.png",
+    "zoom": 1050,
+    "x": 50,
+    "y": 50,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "hundreds-of-old-plans-how-to-bring-them-along",
+    "kind": "shot",
+    "out": "public/blog/og/hundreds-of-old-plans-how-to-bring-them-along.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Hundreds of old plans. Do you <em>start again?</em>",
+    "shot": "src/assets/ppm/move-plans.png",
+    "zoom": 1180,
+    "x": 180,
+    "y": 85,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "where-does-your-project-data-live",
+    "kind": "shot",
+    "out": "public/blog/og/where-does-your-project-data-live.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Where does your <em>project data</em> live?",
+    "shot": "src/assets/ppm/setup-access.png",
+    "zoom": 1220,
+    "x": 45,
+    "y": 38,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "how-we-handle-a-mistake-a-wish-and-ai-code",
+    "kind": "og",
+    "out": "public/blog/og/how-we-handle-a-mistake-a-wish-and-ai-code.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "A mistake, a wish and AI code: <em>how we work</em>",
+    "items": [
+      "Show it on the screen first",
+      "Check what else it touches",
+      "Repair or build",
+      "Repeat the same steps",
+      "A person says yes"
+    ],
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "ai-in-kaizen-ppm-tell-the-app-and-plan-assistant",
+    "kind": "shot",
+    "out": "public/blog/og/ai-in-kaizen-ppm-tell-the-app-and-plan-assistant.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "The AI in Kaizen PPM: it drafts, <em>you decide</em>",
+    "shot": "src/assets/ppm/plan-assistant-draft.png",
+    "zoom": 1100,
+    "x": 45,
+    "y": 95,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "project-online-alternatives-compared",
+    "kind": "shot",
+    "out": "public/blog/og/project-online-alternatives-compared.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Project Online alternatives: <em>five options</em> compared",
+    "shot": "src/assets/ppm/executive-dashboard.png",
+    "zoom": 1050,
+    "x": 50,
+    "y": 50,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "leaving-project-online-checklist",
+    "kind": "shot",
+    "out": "public/blog/og/leaving-project-online-checklist.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "Leaving Project Online: a <em>practical checklist</em>",
+    "shot": "src/assets/ppm/move-plans-check.png",
+    "zoom": 1100,
+    "x": 150,
+    "y": 90,
+    "foot": "kaizenai.systems/blog"
+  },
+  {
+    "id": "how-kaizen-ppm-uses-ai",
+    "kind": "shot",
+    "out": "public/blog/og/how-kaizen-ppm-uses-ai.png",
+    "eyebrow": "Blog · Kaizen PPM",
+    "title": "How Kaizen PPM uses AI: it drafts, <em>you decide</em>",
+    "shot": "src/assets/ppm/tell-the-app.png",
+    "zoom": 1150,
+    "x": 45,
+    "y": 40,
+    "foot": "kaizenai.systems/blog"
   }
 ]

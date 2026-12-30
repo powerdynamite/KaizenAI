@@ -1,5 +1,6 @@
 ---
 title: 'Claude Cowork vs Copilot Cowork plugins: same idea, different packaging'
+seoTitle: "Claude Cowork vs Copilot Cowork Plugins Compared"
 description: 'Anthropic and Microsoft both call their agentic workspace "Cowork", and both use plugins. Here is what carries over between them and what does not.'
 date: 2026-11-01
 category: Agentic AI

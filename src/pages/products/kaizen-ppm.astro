@@ -4,24 +4,34 @@ import CTA from '../../components/CTA.astro';
 import Faqs from '../../components/Faqs.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { Image, getImage } from 'astro:assets';
-import gantt from '../../assets/ppm/the-interactive-gantt.png';
+import schedule from '../../assets/ppm/schedule.png';
+import people from '../../assets/ppm/resource-center.png';
+import costs from '../../assets/ppm/cost-table.png';
+import log from '../../assets/ppm/why-off-track.png';
 import dashboard from '../../assets/ppm/executive-dashboard.png';
-import kanban from '../../assets/ppm/the-kanban-board.png';
-import finance from '../../assets/ppm/budget-forecast-actual.png';
-import resources from '../../assets/ppm/resource-management-standalone.png';
-import { PPM, capabilities, ladder, aiWaves, aiNever, ownership, migrationSources, ppmFaqs } from '../../data/ppm';
+import tell from '../../assets/ppm/tell-the-app-check.png';
+import draft from '../../assets/ppm/plan-assistant-draft.png';
+import check from '../../assets/ppm/move-plans-check.png';
+import { PPM, capabilities, aiToday, aiLater, aiNever, ownership, migrationSources, migrationNotes, knowFirst, ppmFaqs } from '../../data/ppm';
 import { packages } from '../../data/packages';
 import { ppmSoftware, faqPage, breadcrumbs } from '../../lib/schema';
+import { publishedPosts } from '../../lib/markdown';
 
 const shots = [
-  { src: dashboard, alt: 'Kaizen PPM executive dashboard with portfolio health, cost roll-up and timeline', caption: 'Executive dashboard' },
-  { src: kanban, alt: 'Kaizen PPM Kanban board with task cards grouped in buckets', caption: 'Kanban board' },
-  { src: finance, alt: 'Kaizen PPM financial grid showing budget, forecast and actuals by period', caption: 'Budget, forecast and actuals' },
-  { src: resources, alt: 'Kaizen PPM resource management capacity view', caption: 'Resource management' },
+  { src: people, title: 'People, week by week', text: 'An average hides the one person with far too much work. Here you see each person and each week. Red is more than 100%.', alt: 'Resource Center of Kaizen PPM: a table with people, weeks and their workload in percent, red where it is over 100', caption: 'Resource Center: workload by person and week', post: 'team-is-35-percent-busy-one-person-at-145' },
+  { src: costs, title: 'Costs next to the plan', text: 'Every task has its cost and the difference to the plan you agreed on. The months on the right show when the money is spent.', alt: 'Financials of a project in Kaizen PPM: cost table with total cost, baseline and variance for each task', caption: 'Project, Financials: the cost table', post: 'over-budget-since-when' },
+  { src: log, title: 'Why is this project red?', text: 'Click the health of a project and you read the reasons: open high risks, a later end date, a higher cost. Rules work this out, or the project manager sets it by hand. AI never does.', alt: 'Project log of Kaizen PPM with an open box that gives three reasons why the project is off track', caption: 'Project log, with the reasons for the health', post: 'is-your-risk-list-asleep' },
+  { src: dashboard, title: 'All projects on one page', text: 'Health, end dates, costs and risks of all projects, so you know which one to open first.', alt: 'Executive Dashboard of Kaizen PPM with the health, dates and costs of all projects', caption: 'Executive Dashboard', post: 'which-project-needs-you-today' },
 ];
-const shotUrls = await Promise.all([gantt, ...shots.map((s) => s.src)].map(async (img) => (await getImage({ src: img, format: 'png' })).src));
+const posts = await publishedPosts();
+const has = (id: string) => posts.some((p) => p.id === id);
+const articles = posts.filter((p) => p.data.category === PPM.name).slice(0, 6);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+const shotUrls = await Promise.all([schedule, ...shots.map((s) => s.src)].map(async (img) => (await getImage({ src: img, format: 'png' })).src));
 const deploy = packages.find((p) => p.id === 'kaizen-ppm-deployment');
 const crumbs = [{ name: 'Products', path: '/products/' }, { name: 'Kaizen PPM', path: PPM.path }];
+const W = [800, 1280, 1920, 2560];
+const wide = '(max-width: 1240px) 100vw, 1144px';
 ---
 <Base
   title={PPM.seoTitle}
@@ -32,7 +42,7 @@ const crumbs = [{ name: 'Products', path: '/products/' }, { name: 'Kaizen PPM', 
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={crumbs} />
-      <span class="label"><b>Product</b>Kaizen PPM</span>
+      <span class="label"><b>Product</b>Project and portfolio management</span>
       <h1>Kaizen PPM</h1>
       <div class="intro">
         <p class="definition">{PPM.definition}</p>
@@ -40,49 +50,52 @@ const crumbs = [{ name: 'Products', path: '/products/' }, { name: 'Kaizen PPM', 
           <p class="lead">{PPM.intro}</p>
           <div class="actions">
             <a href="/contact/?topic=Kaizen%20PPM%20demo" class="btn">Request a demo <span class="arr">→</span></a>
-            <a href="#capabilities" class="link-arrow">What’s included</a>
+            <a href="#screens" class="link-arrow">See the screens</a>
           </div>
         </div>
       </div>
       <dl class="facts">
-        <div><dt>Data</dt><dd>Stays in your own Microsoft 365 tenant</dd></div>
-        <div><dt>Scope</dt><dd>10 capability areas, idea to close</dd></div>
-        <div><dt>Platform</dt><dd>Dataverse security, Power BI, Teams</dd></div>
+        <div><dt>Your data</dt><dd>In your own Dataverse environment</dd></div>
+        <div><dt>Price</dt><dd>Once, not per user</dd></div>
+        <div><dt>Brings in</dt><dd>Microsoft Project, saved Project Online plans, Excel</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="section section--tint">
+  <section class="section section--tint" id="screens">
     <div class="container">
       <figure class="figure">
-        <Image src={gantt} alt="Kaizen PPM Gantt chart with WBS grid, dependencies and milestones" widths={[800, 1280, 1918]} sizes="(max-width: 1240px) 100vw, 1144px" loading="eager" />
-        <figcaption>Fig. 1. Schedule view: WBS, dependencies, baselines, drag to reschedule, MS Project export.</figcaption>
+        <a href={shotUrls[0]}><Image src={schedule} alt="Schedule of a project in Kaizen PPM: tasks on the left, bars with links on the right, and a thin line under each bar for the agreed plan" widths={W} sizes={wide} loading="eager" /></a>
+        <figcaption>Fig. 1. The schedule of a project. The thin line under each bar is the plan you agreed on. Click a picture to see it in full size.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" id="ownership">
-    <div class="container split">
-      <div>
-        <span class="label"><b>00</b>How you buy it</span>
-        <h2 class="side-h">{ownership.title}</h2>
-        {deploy && <p class="side-note"><strong>From ${deploy.price.toLocaleString('en-US')}, one time</strong>Deployment, migration if needed, training and 30 days of hypercare.<br /><a href={`/packages/#${deploy.id}`}>See the package →</a></p>}
-      </div>
-      <div>
-        <p class="lead measure">{ownership.lead}</p>
-        <ol class="own">
-          {ownership.points.map((o) => <li><h3>{o.title}</h3><p>{o.body}</p></li>)}
-        </ol>
-        <p class="own-note">{ownership.note}</p>
-      </div>
+  <section class="section">
+    <div class="container shots">
+      {shots.map((s, i) => (
+        <div class="shot">
+          <div class="shot-text">
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+            {has(s.post) && <p><a class="link-arrow" href={`/blog/${s.post}/`}>Read how it works</a></p>}
+          </div>
+          <figure class="figure">
+            <a href={shotUrls[i + 1]}><Image src={s.src} alt={s.alt} widths={W} sizes={wide} /></a>
+            <figcaption>Fig. {i + 2}. {s.caption}</figcaption>
+          </figure>
+        </div>
+      ))}
+      <p class="made-up">The projects, people and amounts in the pictures are made up. The screens are from version 1.9.</p>
     </div>
   </section>
 
-  <section class="section" id="capabilities">
+  <section class="section section--tint" id="capabilities">
     <div class="container split">
       <div>
-        <span class="label"><b>01</b>Capabilities</span>
+        <span class="label"><b>01</b>What is in it</span>
         <h2 class="side-h">What does Kaizen PPM include?</h2>
+        <p class="side-p">All of this is built and in the app today.</p>
       </div>
       <ol class="caps">
         {capabilities.map((c) => (
@@ -92,42 +105,58 @@ const crumbs = [{ name: 'Products', path: '/products/' }, { name: 'Kaizen PPM', 
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split">
-      <div><span class="label"><b>02</b>Screens</span><h2 class="side-h">A closer look</h2><p class="side-p">Real screens from the product: dashboards, boards, financials and resourcing.</p><p class="side-note"><strong>Want the full tour?</strong><a href="/contact/?topic=Kaizen%20PPM%20demo">Request a demo →</a></p></div>
-      <div class="shots">
-        {shots.map((s, i) => (
-          <figure class="figure">
-            <Image src={s.src} alt={s.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 440px" />
-            <figcaption>Fig. {i + 2}. {s.caption}</figcaption>
-          </figure>
-        ))}
+  <section class="section" id="migration">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="label"><b>02</b>Your old plans</span>
+          <h2 class="side-h">Coming from Microsoft Project or Project Online?</h2>
+        </div>
+        <div>
+          <p class="lead measure">You do not start again. The Migration Tool reads your plans and shows what it found before anything is saved.</p>
+          <dl class="sources">
+            {migrationSources.map((m) => <div><dt>{m.name}</dt><dd>{m.how}</dd></div>)}
+            <div><dt>What comes along</dt><dd>{migrationNotes.comes}</dd></div>
+            <div><dt>What does not</dt><dd>{migrationNotes.stays}</dd></div>
+          </dl>
+        </div>
       </div>
+      <figure class="figure after">
+        <Image src={check} alt="Migration Tool of Kaizen PPM: a plan with 17 tasks, 4 people and 15 links was found, with a list of what will not come across" widths={W} sizes={wide} />
+        <figcaption>Fig. 6. The check before the move: what was found, what will not come across, and where your own fields go.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section section--ink">
-    <div class="container split">
-      <div>
-        <span class="label"><b>03</b>Copilot &amp; Cowork</span>
-      </div>
-      <div>
-        <h2>How does Kaizen PPM use AI?</h2>
-        <p class="lead measure">
-          AI helps you get data in and answers out, and explains the numbers. It never quietly sets a project’s health or
-          makes the call for you. Four rungs, and AI stops before the last one.
-        </p>
-        <div class="cols ladder">
-          {ladder.map((l, i) => (
-            <div class="col">
-              <span class="n">Rung {i + 1}</span>
-              <h3>{l.rung}</h3>
-              <p class="who">{l.who}</p>
-              <p>{l.body}</p>
-            </div>
-          ))}
+  <section class="section section--ink" id="ai">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="label"><b>03</b>AI, if you want it</span>
         </div>
-        <p class="note">AI features are rolling out in waves. Each is security-trimmed to the user, labelled when AI-assisted, and can be switched off per environment.</p>
+        <div>
+          <h2>The AI drafts. You decide.</h2>
+          <p class="lead measure">The AI in Kaizen PPM takes typing away from you. It is off until you switch it on, and the app works without it.</p>
+          <div class="cols ladder">
+            {aiToday.map((l) => (
+              <div class="col">
+                <h3>{l.title}</h3>
+                <p class="who">{l.who}</p>
+                <p>{l.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="pair">
+        <figure class="figure">
+          <Image src={tell} alt="A risk card in Kaizen PPM that was filled in from one sentence, with title, likelihood, consequence and due date" widths={[600, 1000, 1620]} sizes="(max-width: 860px) 100vw, 560px" />
+          <figcaption>Fig. 7. Tell the app: one sentence became this card. You check it, then save.</figcaption>
+        </figure>
+        <figure class="figure">
+          <Image src={draft} alt="A draft plan in the Plan assistant of Kaizen PPM with phases, tasks, days and roles" widths={[600, 1000, 1620]} sizes="(max-width: 860px) 100vw, 560px" />
+          <figcaption>Fig. 8. Plan assistant: the draft plan, ready for your changes.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -135,46 +164,80 @@ const crumbs = [{ name: 'Products', path: '/products/' }, { name: 'Kaizen PPM', 
   <section class="section" id="ai-roadmap">
     <div class="container split">
       <div>
-        <span class="label"><b>03b</b>AI roadmap</span>
-        <h2 class="side-h">Where the AI is heading</h2>
-        <p class="side-p">Microsoft’s built-in features first, then what we build, then more autonomy only once it has earned trust.</p>
-        <p class="side-note"><strong>A direction, not a dated promise.</strong>Wave 0 depends on Microsoft’s own release schedule. Want to try it early? <br /><a href="/contact/?topic=Kaizen%20PPM%20demo">Request a demo →</a></p>
+        <span class="label"><b>03b</b>AI, later</span>
+        <h2 class="side-h">Rules and ideas</h2>
       </div>
-      <div>
-        <ol class="waves">
-          {aiWaves.map((w) => (
-            <li>
-              <div class="wave-head">
-                <span class="wave-n">{w.wave}</span>
-                <h3>{w.name}</h3>
-                <span class="posture">{w.posture}</span>
-              </div>
-              <ul>{w.items.map((it) => <li>{it}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-        <div class="never">
-          <h3>What we deliberately will not do</h3>
+      <div class="cols two">
+        <div class="col">
+          <h3>What the AI does not do</h3>
           <ul>{aiNever.map((n) => <li>{n}</li>)}</ul>
+        </div>
+        <div class="col">
+          <h3>Ideas for later</h3>
+          <p class="muted">Not built, not promised, no dates. Tell us which one you would use.</p>
+          <ul>{aiLater.map((n) => <li>{n}</li>)}</ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint" id="ownership">
     <div class="container split">
-      <div><span class="label"><b>04</b>Migration</span><p class="side-p">Bring your history with you, without restructuring later.</p></div>
       <div>
-        <h2>Leaving Project Online or Planner?</h2>
-        <p class="lead measure">Every record in Kaizen PPM can carry its source-system lineage: where it came from, its original ID and when it last synced. Bringing your history across does not mean restructuring later.</p>
-        <p class="tags sources">{migrationSources.map((m) => <span>{m}</span>)}</p>
+        <span class="label"><b>04</b>How you buy it</span>
+        <h2 class="side-h">{ownership.title}</h2>
+        {deploy && <p class="side-note"><strong>From ${deploy.price.toLocaleString('en-US')}, one time</strong>Set-up, your saved plans if needed, training and 30 days of close help after go-live.<br /><a href={`/packages/#${deploy.id}`}>See the package →</a></p>}
+      </div>
+      <div>
+        <p class="lead measure">{ownership.lead}</p>
+        <ol class="caps">
+          {ownership.points.map((o) => <li><h3>{o.title}</h3><p>{o.body}</p></li>)}
+        </ol>
+        <p class="own-note">{ownership.note}</p>
       </div>
     </div>
   </section>
 
+  <section class="section" id="know-first">
+    <div class="container split">
+      <div>
+        <span class="label"><b>05</b>Open words</span>
+        <h2 class="side-h">What you should know first</h2>
+        <p class="side-p">Better here than after the contract.</p>
+      </div>
+      <dl class="sources">
+        {knowFirst.map((k) => <div><dt>{k.title}</dt><dd>{k.body}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  {articles.length > 0 && (
+    <section class="section">
+      <div class="container split">
+        <div>
+          <span class="label"><b>06</b>Articles</span>
+          <h2 class="side-h">Read how it works</h2>
+          <a href="/blog/" class="link-arrow">All articles</a>
+        </div>
+        <ol class="rows">
+          {articles.map((p) => (
+            <li>
+              <a class="row-link post" href={`/blog/${p.id}/`}>
+                <span class="num date">{fmt(p.data.date)}</span>
+                <span class="title">{p.data.title}</span>
+                <span class="desc">{p.data.description}</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
   <Faqs faqs={ppmFaqs} title="Kaizen PPM: common questions" />
 
-  <CTA title="See it on your own projects." body="Book a walkthrough. We can load a sample of your real project data so you see how it fits." />
+  <CTA title="See it with your own plans." body="Send us one plan you know well. We bring it in and walk you through it, so you see your own work and not a sales demo." />
 </Base>
 <style>
   .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; border-top: 1px solid var(--rule-strong); padding-top: 32px; margin-top: 12px; }
@@ -188,32 +251,26 @@ const crumbs = [{ name: 'Products', path: '/products/' }, { name: 'Kaizen PPM', 
   .caps li::before { content: counter(c, decimal-leading-zero); position: absolute; left: 0; top: 24px; font-family: var(--display); font-weight: 700; font-size: 0.78rem; color: var(--accent); }
   .caps h3 { font-size: 1.1rem; margin: 0 0 4px; }
   .caps p { margin: 0; color: var(--muted); font-size: 0.97rem; }
-  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .shots { display: grid; gap: clamp(56px, 8vw, 96px); }
+  .shot-text { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px 40px; margin-bottom: 24px; }
+  .shot-text h2 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); grid-row: span 2; }
+  .shot-text p { margin: 0; max-width: 62ch; }
+  .made-up { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .after { margin-top: clamp(40px, 6vw, 72px); }
   .ladder { margin-top: 40px; grid-template-columns: repeat(4, 1fr); }
-  .ladder .col:last-child { border-top-color: var(--vermilion); }
   .who { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #f2a493 !important; margin: 0 0 10px !important; }
-  .note { margin-top: 36px; font-size: 0.92rem; color: #9aa5b8; max-width: 70ch; }
-  .sources { margin-top: 24px; font-size: 0.9rem; }
-  .own { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; counter-reset: o; border-top: 1px solid var(--rule-strong); }
-  .own li { counter-increment: o; position: relative; padding-block: 22px; padding-inline: 2.6rem 0; border-bottom: 1px solid var(--rule); }
-  .own li::before { content: counter(o, decimal-leading-zero); position: absolute; inset-inline-start: 0; top: 26px; font-family: var(--display); font-weight: 700; font-size: 0.78rem; color: var(--accent); }
-  .own h3 { font-size: 1.15rem; margin: 0 0 6px; }
-  .own p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: start; margin-top: 56px; }
+  .sources { margin: 24px 0 0; border-top: 1px solid var(--rule-strong); }
+  .sources div { display: grid; grid-template-columns: 14rem 1fr; gap: 6px 32px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .sources dt { font-family: var(--display); font-weight: 600; color: var(--heading); }
+  .sources dd { margin: 0; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .two ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+  .post { grid-template-columns: 7.5rem 1.4fr 1fr 2rem; }
+  .date { white-space: nowrap; }
   .own-note { margin-top: 20px; font-size: 0.9rem; color: var(--muted); }
-  @media (max-width: 760px) { .own { grid-template-columns: 1fr; } }
-  .waves { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
-  .waves > li { display: grid; grid-template-columns: 13rem 1fr; gap: 12px 32px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
-  .wave-head { display: grid; align-content: start; gap: 4px; }
-  .wave-n { font-family: var(--display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-  .wave-head h3 { margin: 0; font-size: 1.4rem; }
-  .posture { font-size: 0.85rem; color: var(--muted); }
-  .waves ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 10px; }
-  .waves ul li { color: var(--text); }
-  .never { margin-top: 40px; padding: 26px 28px; border: 1px solid var(--rule-strong); border-left: 3px solid var(--vermilion); border-radius: var(--radius); }
-  .never h3 { margin: 0 0 12px; font-size: 1.15rem; }
-  .never ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; color: var(--muted); }
-  @media (max-width: 760px) { .waves > li { grid-template-columns: 1fr; } }
   @media (max-width: 1000px) { .ladder { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 860px) { .intro, .caps, .shots { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .intro, .caps, .shot-text, .pair, .two, .sources div { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .post { grid-template-columns: 1fr 1.2rem; } .post .num, .post .title, .post .desc { grid-column: 1; } .post .go { grid-row: 1 / 4; grid-column: 2; align-self: center; } }
   @media (max-width: 520px) { .ladder { grid-template-columns: 1fr; } }
 </style>

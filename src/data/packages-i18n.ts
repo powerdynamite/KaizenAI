@@ -75,7 +75,7 @@ const de: Dict = {
   'kaizen-ppm-deployment': {
     name: 'Kaizen PPM Bereitstellung', duration: '4–8 Wochen',
     summary: 'Kaizen PPM in Ihrem eigenen Tenant, zum einmaligen Festpreis. Keine Gebühr pro Nutzer.',
-    includes: ['Kaizen PPM in Ihrem Tenant bereitgestellt und konfiguriert', 'Bei Bedarf Migration Ihrer Project-Online- oder Planner-Daten', 'Rollenbasierte Schulung', '30 Tage Hypercare, danach ein Managed-Support-Plan'],
+    includes: ['Kaizen PPM in Ihrem Tenant bereitgestellt und konfiguriert', 'Bei Bedarf Übernahme Ihrer gespeicherten Pläne aus Microsoft Project und Project Online', 'Rollenbasierte Schulung', '30 Tage Hypercare, danach ein Managed-Support-Plan'],
   },
   'power-platform-governance-setup': {
     name: 'Power Platform Governance Setup', duration: '3–5 Wochen',
@@ -165,7 +165,7 @@ const ar: Dict = {
   'kaizen-ppm-deployment': {
     name: 'نشر Kaizen PPM', duration: '4–8 أسابيع',
     summary: 'إعداد Kaizen PPM داخل بيئتكم الخاصة بسعر ثابت لمرة واحدة، دون رسوم لكل مستخدم.',
-    includes: ['نشر Kaizen PPM وإعداده في بيئتكم', 'ترحيل بيانات Project Online أو Planner عند الحاجة', 'تدريب حسب الأدوار', '30 يومًا من الدعم المكثف، ثم خطة دعم مُدار'],
+    includes: ['نشر Kaizen PPM وإعداده في بيئتكم', 'نقل خططكم المحفوظة من Microsoft Project وProject Online عند الحاجة', 'تدريب حسب الأدوار', '30 يومًا من الدعم المكثف، ثم خطة دعم مُدار'],
   },
   'power-platform-governance-setup': {
     name: 'إعداد حوكمة Power Platform', duration: '3–5 أسابيع',
@@ -260,7 +260,7 @@ export const packageTermsI18n = {
 export const packageFaqsI18n = {
   de: [
     { q: 'Was bedeutet Results as a Service?', a: 'Sie kaufen ein Ergebnis, nicht unsere Zeit. Vor Beginn vereinbaren wir schriftlich, was geliefert wird und woran wir den Erfolg messen, und nennen einen Festpreis. Erreichen wir das vereinbarte Ergebnis nicht, bessern wir ohne Mehrkosten nach. Nach dem Go-live hält ein monatlicher Managed-Plan die Lösung am Laufen.' },
-    { q: 'Ist Kaizen PPM ein Abonnement?', a: 'Nein. Kaizen PPM wird zu einem einmaligen Festpreis in Ihrem eigenen Microsoft-Tenant bereitgestellt, ohne Gebühr pro Nutzer an uns. Nach dem Go-live deckt ein Managed-Support-Plan Updates, Fehlerbehebungen und Hilfe ab; neue Funktionen bieten wir zum Festpreis an. Ihre Nutzer benötigen Lizenzen für Power Apps Premium oder Dynamics 365, die Sie bei Microsoft erwerben.' },
+    { q: 'Ist Kaizen PPM ein Abonnement?', a: 'Nein. Kaizen PPM wird zu einem einmaligen Festpreis in Ihrem eigenen Microsoft-Tenant bereitgestellt, ohne Gebühr pro Nutzer an uns. Nach dem Go-live deckt ein Managed-Support-Plan Updates, Fehlerbehebungen und Hilfe ab; neue Funktionen bieten wir zum Festpreis an. Jede Person, die die App öffnet, benötigt eine Microsoft-Lizenz für Premium-Power-Apps, die Sie bei Microsoft erwerben.' },
     { q: 'Was passiert, wenn sich der Umfang während des Projekts ändert?', a: 'Der Festpreis deckt den schriftlich vereinbarten Umfang ab. Wünschen Sie zusätzliche Leistungen, bepreisen wir sie als Änderungsanfrage, und Sie geben sie frei, bevor wir beginnen. Ohne Ihre Zustimmung kommt nichts auf Ihre Rechnung.' },
     { q: 'Wer erledigt die Arbeit?', a: 'Jedes Projekt wird von unserem Gründer geleitet, einem Power-Platform- und KI-Lösungsarchitekten mit acht Jahren Beratungserfahrung bei Microsoft Business Applications. Wo ein Paket es erfordert, kommen Spezialisten hinzu, und wir arbeiten durchgehend mit KI-gestützter Entwicklung.' },
     { q: 'In welcher Zeitzone arbeiten Sie?', a: 'Wir sitzen in Pakistan (UTC+5) und arbeiten remote mit Kunden weltweit. Unser Arbeitstag überschneidet sich mit dem Vormittag in Großbritannien und Europa sowie mit dem Arbeitstag am Golf. Termine mit Amerika und Australien legen wir an den Anfang oder das Ende unseres Tages. Unsere Supportzeiten sind Montag bis Freitag, 9:00–18:00 Uhr pakistanischer Zeit.' },
@@ -270,7 +270,7 @@ export const packageFaqsI18n = {
   ],
   ar: [
     { q: 'ماذا تعني «النتائج كخدمة»؟', a: 'تشترون نتيجة، لا وقتنا. قبل البدء نتفق كتابيًا على ما سيتم تسليمه وكيف نقيس النجاح، ونحدد سعرًا ثابتًا. وإذا لم نحقق النتيجة المتفق عليها، نصلح ذلك دون تكلفة إضافية. وبعد الإطلاق تحافظ خطة دعم مُدار شهرية على عمل الحل.' },
-    { q: 'هل Kaizen PPM اشتراك؟', a: 'لا. يُنشر Kaizen PPM داخل بيئة Microsoft الخاصة بكم بسعر ثابت لمرة واحدة، دون رسوم لكل مستخدم ندفعها لنا. بعد الإطلاق تغطي خطة الدعم المُدار التحديثات والإصلاحات والمساعدة، والميزات الجديدة نقدّم لها سعرًا ثابتًا. يحتاج مستخدموكم إلى تراخيص Power Apps Premium أو Dynamics 365 من Microsoft.' },
+    { q: 'هل Kaizen PPM اشتراك؟', a: 'لا. يُنشر Kaizen PPM داخل بيئة Microsoft الخاصة بكم بسعر ثابت لمرة واحدة، دون رسوم لكل مستخدم ندفعها لنا. بعد الإطلاق تغطي خطة الدعم المُدار التحديثات والإصلاحات والمساعدة، والميزات الجديدة نقدّم لها سعرًا ثابتًا. يحتاج كل شخص يفتح التطبيق إلى ترخيص Microsoft لتطبيقات Power Apps المميزة.' },
     { q: 'ماذا لو تغيّر النطاق أثناء المشروع؟', a: 'يغطي السعر الثابت النطاق الذي نتفق عليه كتابيًا. إذا رغبتم في شيء إضافي، نسعّره كطلب تغيير وتوافقون عليه قبل أن نبدأ. لا يُضاف شيء إلى فاتورتكم دون موافقتكم.' },
     { q: 'من ينفّذ العمل؟', a: 'يقود كل مشروع مؤسسنا، وهو مهندس حلول Power Platform والذكاء الاصطناعي بخبرة ثماني سنوات في استشارات تطبيقات الأعمال من Microsoft. ينضم إلينا متخصصون حين تتطلب الباقة ذلك، ونعتمد الهندسة المدعومة بالذكاء الاصطناعي في كل مراحل العمل.' },
     { q: 'بأي منطقة زمنية تعملون؟', a: 'نحن في باكستان (UTC+5) ونعمل عن بُعد مع عملاء حول العالم. يتداخل يوم عملنا مع صباح المملكة المتحدة وأوروبا ومع يوم العمل في الخليج. أما مع الأمريكيتين وأستراليا فنحدد المكالمات في بداية يومنا أو نهايته. ساعات الدعم من الاثنين إلى الجمعة، من 9:00 إلى 18:00 بتوقيت باكستان.' },

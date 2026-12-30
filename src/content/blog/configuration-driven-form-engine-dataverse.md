@@ -1,6 +1,7 @@
 ---
 title: "One script instead of fifty: a configuration-driven form engine for Dataverse"
-description: "Per-form JavaScript multiplies with every requirement. Moving form rules into Dataverse configuration records makes them testable, auditable and changeable without a deployment."
+seoTitle: "Configuration-Driven Form Logic for Dataverse Forms"
+description: "Per-form JavaScript multiplies with every requirement. Keep form rules in Dataverse records, so they can be tested, audited and changed without a deployment."
 date: 2026-11-24
 category: "Dynamics 365"
 tags: ["Dataverse", "JavaScript", "Model-driven apps", "Dynamics 365", "Copilot Studio"]

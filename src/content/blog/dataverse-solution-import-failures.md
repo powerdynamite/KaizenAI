@@ -1,6 +1,6 @@
 ---
 title: "Why managed solution imports fail, and how to unblock them"
-description: "Missing dependencies, publisher prefix mismatches and unmanaged layers are behind most failed Dataverse solution imports. A diagnostic routine that finds the cause quickly."
+description: "Missing dependencies, publisher prefix mismatches and unmanaged layers cause most failed Dataverse solution imports. A routine that finds the cause quickly."
 date: 2026-11-17
 category: "Power Platform"
 tags: ["Dataverse", "ALM", "Solutions", "Dynamics 365"]

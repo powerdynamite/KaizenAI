@@ -227,6 +227,11 @@ img { max-width: 100%; height: auto; display: block; }
 .prose pre code { background: none !important; padding: 0; border-radius: 0; font-size: inherit; }
 /* Lift the github-dark comment colour (#6A737D) to pass WCAG AA contrast on the code background. */
 .prose pre span[style*='#6A737D'] { color: #959DA5 !important; }
+/* Pictures in articles: wider than the text, with the italic line below as caption. */
+.prose p:has(> img:only-child) { width: min(1040px, calc(100vw - 2 * var(--gutter))); margin: 2em 0 0.7em 50%; transform: translateX(-50%); }
+.prose p > img:only-child { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+.prose p:has(> img:only-child) + p:has(> em:only-child) { font-size: 0.92rem; line-height: 1.5; color: var(--muted); margin-bottom: 2.2em; }
+.prose p:has(> img:only-child) + p > em:only-child { font-style: normal; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4em 0; }
 .prose table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-family: var(--sans); font-size: 0.95rem; }
 .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 10px 14px 10px 0; text-align: left; vertical-align: top; }

@@ -235,7 +235,7 @@ export const packages: Package[] = [
     from: true,
     duration: '4–8 weeks',
     summary: 'Kaizen PPM set up in your own tenant for a one-time fixed price. No per-user fee from us.',
-    includes: ['Kaizen PPM deployed and configured in your tenant', 'Project Online or Planner data migrated, if you need it', 'Role-based training', '30 days of hypercare, then a managed support plan'],
+    includes: ['Kaizen PPM deployed and configured in your tenant', 'Your saved Microsoft Project and Project Online plans brought in, if you need it', 'Role-based training', '30 days of hypercare, then a managed support plan'],
     service: '/products/kaizen-ppm/',
     topic: 'Kaizen PPM demo',
   },
@@ -294,7 +294,7 @@ export const packageTerms = [
 
 export const packageFaqs = [
   { q: 'What does Results as a Service mean?', a: 'You buy a result, not our time. Before we start we agree in writing what will be delivered and how success is measured, and we give you a fixed price. If we miss the agreed result, we fix it at no extra cost. After go-live, a monthly managed plan keeps it running.' },
-  { q: 'Is Kaizen PPM a subscription?', a: 'No. Kaizen PPM is deployed in your own Microsoft tenant for a one-time fixed price, with no per-user fee from us. After go-live, a managed support plan covers updates, fixes and help, and any new features are quoted at a fixed price. Your users need Microsoft Power Apps premium or Dynamics 365 licences, bought from Microsoft.' },
+  { q: 'Is Kaizen PPM a subscription?', a: 'No. Kaizen PPM is deployed in your own Microsoft tenant for a one-time fixed price, with no per-user fee from us. After go-live, a managed support plan covers updates, fixes and help, and any new features are quoted at a fixed price. Each person who opens the app needs a Microsoft licence for premium Power Apps, bought from Microsoft or your reseller.' },
   { q: 'What if the scope changes during the project?', a: 'The fixed price covers the scope we agree in writing. If you want something extra, we price it as a change request and you approve it before we start. Nothing is added to your bill without your agreement.' },
   { q: 'Who does the work?', a: 'Every engagement is led by our founder, a Power Platform and AI solutions architect with eight years of Microsoft business applications consulting. Specialists join where a package needs them, and we use AI-assisted engineering throughout.' },
   { q: 'Which time zone do you work in?', a: 'We are based in Pakistan (UTC+5) and work remotely with clients worldwide. Our day overlaps with UK and European mornings and with the Gulf working day. For the Americas and Australia we schedule calls at the start or end of our day. Support hours are Monday to Friday, 9:00–18:00 Pakistan time.' },

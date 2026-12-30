@@ -5,13 +5,13 @@ import type { Lang } from '../i18n/strings';
 
 export const announcement = {
   active: true,
-  id: 'outage-fallback-2026-11',
-  /** Path appended to each language's Packages page. */
-  hash: '#outage-fallback-plan',
+  id: 'project-online-2027-01',
+  /** Page the link opens. */
+  href: '/products/kaizen-ppm/#migration',
   text: {
-    en: { badge: 'New', text: 'Microsoft 365 Outage Fallback Plan: be ready before the next outage.', link: 'Get a fixed-price quote' },
-    de: { badge: 'Neu', text: 'Notfallplan für Microsoft-365-Ausfälle: vorbereitet sein, bevor der nächste kommt.', link: 'Festpreis-Angebot anfragen' },
-    ar: { badge: 'جديد', text: 'خطة بديلة لانقطاع Microsoft 365: استعدوا قبل الانقطاع القادم.', link: 'اطلبوا عرض سعر ثابت' },
+    en: { badge: 'Kaizen PPM', text: 'Project Online is gone. Bring the plans you saved.', link: 'See how' },
+    de: { badge: 'Kaizen PPM', text: 'Project Online ist abgeschaltet. Bringen Sie Ihre gespeicherten Pläne mit.', link: 'So geht es (Englisch)' },
+    ar: { badge: 'Kaizen PPM', text: 'توقفت خدمة Project Online. انقلوا الخطط التي حفظتموها.', link: 'شاهدوا كيف (بالإنجليزية)' },
   } satisfies Record<Lang, { badge: string; text: string; link: string }>,
   close: { en: 'Close announcement', de: 'Hinweis schließen', ar: 'إغلاق الإعلان' } satisfies Record<Lang, string>,
 };

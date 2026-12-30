@@ -1,6 +1,7 @@
 ---
 title: "Results as a Service: why we sell outcomes at a fixed price, not hours or seats"
-description: "Hourly billing rewards effort and per-user SaaS rewards headcount. Neither rewards results. Here is how Results as a Service works at KaizenAI, when it fits, and what to agree before any fixed-price project."
+seoTitle: "Results as a Service: Fixed-Price Outcomes"
+description: "Hourly billing rewards effort, per-user prices reward headcount. How fixed-price Results as a Service works, when it fits and what to agree first."
 date: 2026-11-09
 category: "Insights"
 tags: ["Results as a Service", "RaaS", "Fixed price", "Kaizen PPM", "Managed services", "Power Platform"]

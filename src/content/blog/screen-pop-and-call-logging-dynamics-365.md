@@ -1,5 +1,6 @@
 ---
 title: 'Screen pop and call logging in Dynamics 365: your options, and how to build them'
+seoTitle: "Dynamics 365 Screen Pop and Call Logging Options"
 description: 'Open the right customer record the moment the phone rings and log every call to the timeline: built-in options, the Channel Integration Framework and the details.'
 date: 2026-11-01
 category: Dynamics 365

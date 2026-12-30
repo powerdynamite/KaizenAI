@@ -149,9 +149,9 @@ export const ppmSoftware = (description: string, screenshots: string[]) => ({
   creator: { '@id': ORG_ID },
   screenshot: screenshots.map(abs),
   featureList: [
-    'Portfolio and program management', 'Demand and idea intake', 'Interactive Gantt chart with dependencies and baselines',
-    'Kanban board', 'Budget, forecast and actuals', 'Resource management and timesheets', 'Risk matrix and issue tracking',
-    'Governance registers', 'RAG status reporting', 'Migration from Microsoft Project Online and Planner',
+    'Portfolio and program management', 'Ideas and proposals', 'Gantt chart with links, critical tasks and baselines',
+    'Board and sprints', 'Budget, forecast and actual cost', 'Earned value', 'Resource management and requests', 'Timesheets',
+    'Risk map, issues and project log', 'Project health with reasons', 'Import of Microsoft Project plans (XML), Excel and CSV',
   ],
 });
 

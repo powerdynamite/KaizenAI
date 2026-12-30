@@ -1,6 +1,6 @@
 ---
 title: "Power Platform Pipelines: platform host or custom host?"
-description: "Pipelines bring governed solution deployment into Power Platform without an external DevOps tool. The host you choose decides how much control you have. A practical comparison and setup checklist."
+description: "Pipelines deploy Power Platform solutions without an external DevOps tool. The host you choose decides how much control you have. A practical comparison."
 date: 2026-11-30
 category: "Infra & DevSecOps"
 tags: ["Power Platform", "ALM", "Pipelines", "Managed Environments", "DevOps"]

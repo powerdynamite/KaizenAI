@@ -1,6 +1,6 @@
 ---
 title: "Debugging Dataverse security: a systematic routine"
-description: "When a user cannot see or edit a record, the cause is one of a handful of layers. A step-by-step routine for finding it without granting System Administrator 'just to test'."
+description: "A user cannot see or edit a record? The cause is one of a few layers. A step-by-step routine to find it without giving out System Administrator."
 date: 2026-11-30
 category: "Dynamics 365"
 tags: ["Dataverse", "Security", "Dynamics 365", "Security roles"]

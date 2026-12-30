@@ -1,5 +1,6 @@
 ---
 title: 'Copilot Chat, Cowork, Copilot Studio or Power Automate: which should you use?'
+seoTitle: "Copilot Chat, Cowork, Studio or Power Automate?"
 description: 'Microsoft now offers four ways to put AI and automation to work. A simple guide to choosing the right one for each job, and when to combine them.'
 date: 2026-11-01
 category: Copilot

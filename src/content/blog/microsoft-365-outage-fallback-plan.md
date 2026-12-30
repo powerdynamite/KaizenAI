@@ -1,6 +1,6 @@
 ---
 title: "Microsoft 365 went down. Does your organisation have a fallback plan?"
-description: "The November 2026 Microsoft 365 outage took Outlook, Teams and Copilot offline for many organisations. Five things to check the day after, and how to build a simple fallback plan before the next one."
+description: "The November 2026 outage took Outlook, Teams and Copilot offline for many. Five things to check the day after, and how to build a simple fallback plan."
 date: 2026-11-13
 category: "Power Platform"
 tags: ["Microsoft 365", "Outage", "Business continuity", "Power Automate", "Teams", "Outlook"]
