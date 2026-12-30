@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import LangSwitch from './LangSwitch.astro';
 import { NAV, SITE } from '../config';
 import { services } from '../data/services';
-import { packages, packageGroups, type Package } from '../data/packages';
+import { packages, type Package } from '../data/packages';
 import { packageText, packagesPageText } from '../data/packages-i18n';
 import { HOME } from '../i18n/home';
 import { t, langInfo, type Lang, type Family } from '../i18n/strings';
@@ -29,12 +29,19 @@ const pkPrice = (p: Package) => {
   const m = `$${p.price.toLocaleString('en-US')}`;
   return p.group === 'monthly' ? `${m} ${PT.perMonth}` : p.from ? `${PT.from} ${m}` : m;
 };
-const pkGroups = packageGroups.map((g) => ({ id: g.id, label: PT.groups[g.id].label, title: PT.groups[g.id].menu ?? PT.groups[g.id].title, items: packages.filter((p) => p.group === g.id) }));
+const pk = (id: string) => packages.find((p) => p.id === id)!;
+const ppm = pk('kaizen-ppm-deployment');
+const care = pk('support-essentials');
 const P = {
-  en: { steps: ['Plan together', 'Deploy once, fixed price', 'Managed support plan', 'Changes quoted at a fixed price'], all: 'All packages', raas: 'Results as a Service' },
-  de: { steps: ['Gemeinsam planen', 'Einmal bereitstellen, Festpreis', 'Managed-Support-Plan', 'Änderungen zum Festpreis'], all: 'Alle Pakete', raas: 'Results as a Service' },
-  ar: { steps: ['نخطط معًا', 'نشر لمرة واحدة بسعر ثابت', 'خطة دعم مُدار', 'التعديلات بسعر ثابت'], all: 'جميع الباقات', raas: 'النتائج كخدمة' },
+  en: { one: 'One time, not per user', body: 'Set up in your own Microsoft tenant, with your saved plans and training.', see: 'See Kaizen PPM', care: 'Managed support after go-live', more: 'Also from us', all: 'All packages' },
+  de: { one: 'Einmalig, nicht pro Nutzer', body: 'Eingerichtet in Ihrem eigenen Microsoft-Tenant, mit Ihren gespeicherten Plänen und Schulung.', see: 'Kaizen PPM ansehen', care: 'Managed Support nach dem Go-live', more: 'Außerdem von uns', all: 'Alle Pakete' },
+  ar: { one: 'دفعة واحدة، وليس لكل مستخدم', body: 'يُعَدّ في بيئة Microsoft الخاصة بكم، مع خططكم المحفوظة والتدريب.', see: 'اكتشفوا Kaizen PPM', care: 'دعم مُدار بعد الإطلاق', more: 'ونقدّم أيضًا', all: 'جميع الباقات' },
 }[lang];
+// The short offer in the menu: Kaizen PPM first, then four lines.
+const pkShort = [
+  { id: care.id, name: P.care, price: `${PT.from} ${pkPrice(care)}` },
+  ...['power-apps-build', 'ai-agent-pilot', 'architecture-session'].map((id) => ({ id, name: pkName(pk(id)), price: pkPrice(pk(id)) })),
+];
 const bookAttrs = SITE.bookingUrl ? { href: SITE.bookingUrl, target: '_blank', rel: 'noopener', 'data-booking': SITE.bookingUrl } : { href: L.contact };
 // German and Arabic pages link to sections of their own home page.
 const nav = lang === 'en'
@@ -65,23 +72,23 @@ const nav = lang === 'en'
           <div class="mega" role="group" aria-label={n.label}>
             <div class="container">
               <div class="pk-cols">
-                {pkGroups.map((g) => (
-                  <div class="pk-col">
-                    <span class="label"><b>{g.label}</b>{g.title}</span>
-                    <ul>
-                      {g.items.map((p) => (
-                        <li><a href={`${L.packages}#${p.id}`}><span class="pk-n">{pkName(p)}</span><span class="pk-p">{pkPrice(p)}</span></a></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <div class="pk-flow">
-                <span class="pk-raas">{P.raas}</span>
-                <ol>{P.steps.map((st, k) => <li><span class="mn">{String(k + 1).padStart(2, '0')}</span>{st}</li>)}</ol>
+                <a class="mega-card" href={lang === 'en' ? '/products/kaizen-ppm/' : `${L.home}#ppm`}>
+                  <span class="label">Kaizen PPM</span>
+                  <span class="mc-title">{pkPrice(ppm)}. {P.one}</span>
+                  <span class="mc-body">{P.body}</span>
+                  <span class="mc-link">{P.see} <span class="arr">→</span></span>
+                </a>
+                <div class="pk-col">
+                  <span class="label">{P.more}</span>
+                  <ul>
+                    {pkShort.map((p) => (
+                      <li><a href={`${L.packages}#${p.id}`}><span class="pk-n">{p.name}</span><span class="pk-p">{p.price}</span></a></li>
+                    ))}
+                  </ul>
                 <div class="pk-actions">
                   <a href={L.packages} class="pk-all">{P.all} <span class="arr">→</span></a>
                   <a class="btn" {...bookAttrs}>{M.callLink} <span class="arr">→</span></a>
+                </div>
                 </div>
               </div>
             </div>
@@ -182,22 +189,18 @@ const nav = lang === 'en'
   .mega-call a { font-family: var(--display); font-weight: 600; color: var(--accent); text-decoration: none; }
   .mega-call a:hover { text-decoration: underline; }
   /* Packages panel */
-  .pk-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-top: 26px; }
+  .pk-cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; padding-top: 28px; padding-bottom: 32px; align-items: start; }
+  .pk-cols .mega-card { padding: 26px 28px; gap: 10px; }
   .pk-col .label { margin: 0 0 8px; }
   .pk-col ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
-  .pk-col a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px; margin-inline: -8px; border-radius: var(--radius); text-decoration: none; border-bottom: 1px solid var(--rule); }
-  .pk-col a:hover, .pk-col a:focus-visible { background: var(--rule); }
+  .pk-col li a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px; margin-inline: -8px; border-radius: var(--radius); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .pk-col li a:hover, .pk-col li a:focus-visible { background: var(--rule); }
   .pk-n { font-size: 0.92rem; color: var(--heading); line-height: 1.35; }
-  .pk-col a:hover .pk-n { color: var(--accent); }
+  .pk-col li a:hover .pk-n { color: var(--accent); }
   .pk-p { flex: none; font: 600 0.8rem var(--display); color: var(--accent); white-space: nowrap; }
-  .pk-flow { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 22px 0 26px; padding: 14px 18px; border-radius: var(--radius); background: var(--rule); }
-  .pk-raas { flex: none; font: 700 0.72rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-  .pk-flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.88rem; color: var(--heading); }
-  .pk-flow li { display: flex; align-items: baseline; gap: 7px; }
-  .pk-actions { display: flex; align-items: center; gap: 18px; flex: none; }
+  .pk-actions { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex: none; }
   .pk-all { font: 600 0.9rem var(--display); color: var(--accent); text-decoration: none; }
   .pk-actions .btn { padding: 9px 16px; font-size: 0.88rem; }
-  @media (max-width: 1100px) { .pk-flow { flex-direction: column; align-items: flex-start; } }
   @media (prefers-reduced-motion: reduce) { .mega, .bar, .chev, .nav > a::after, .mega-trigger::after { transition: none; } }
   .bar { gap: 16px; }
   .tools { order: 3; display: flex; align-items: center; gap: 2px; }

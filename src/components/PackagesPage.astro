@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import CTA from './CTA.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Faqs from './Faqs.astro';
-import { packages, packageGroups, packageTerms, packageFaqs, serviceHref, type Package } from '../data/packages';
+import { packages, packageGroups, packageTerms, packageFaqs, serviceHref, MAIN_PACKAGES, isMain, type Package } from '../data/packages';
 import { packageText, packagesPageText, packageTermsI18n, packageFaqsI18n } from '../data/packages-i18n';
 import { breadcrumbs, faqPage, ORG_ID } from '../lib/schema';
 import { SITE } from '../config';
@@ -53,6 +53,8 @@ const catalog = {
 const quoteHref = (topic: string, name: string) =>
   `${L.contact}?topic=${encodeURIComponent(topic)}&about=${encodeURIComponent(name)}`;
 const bookingAttrs = SITE.bookingUrl ? { href: SITE.bookingUrl, target: '_blank', rel: 'noopener', 'data-booking': SITE.bookingUrl } : {};
+const more = { en: 'More fixed-price work', de: 'Weitere Leistungen zum Festpreis', ar: 'أعمال أخرى بسعر ثابت' }[lang];
+const order = (p: Package) => MAIN_PACKAGES.indexOf(p.id);
 const faqLabel = { en: 'FAQ', de: 'FAQ', ar: 'أسئلة' }[lang];
 ---
 <Base
@@ -84,18 +86,8 @@ const faqLabel = { en: 'FAQ', de: 'FAQ', ar: 'أسئلة' }[lang];
     </div>
   </section>
 
-  {groups.map((g, gi) => (
-    <section class={`section${gi === 1 ? ' section--tint' : ''}`} id={g.id}>
-      <div class="container split">
-        <div>
-          <span class="big-n">{String(gi + 1).padStart(2, '0')}</span>
-          <span class="label">{g.label}</span>
-        </div>
-        <div>
-          <h2>{g.title}</h2>
-          <p class="lead measure">{g.intro}</p>
-          <ol class="pkgs">
-            {packages.filter((p) => p.group === g.id).map((p) => {
+  {groups.map((g, gi) => {
+    const item = (p: Package) => {
               const x = text(p);
               return (
                 <li class="pkg" id={p.id}>
@@ -111,12 +103,31 @@ const faqLabel = { en: 'FAQ', de: 'FAQ', ar: 'أسئلة' }[lang];
                   </p>
                 </li>
               );
-            })}
+    };
+    return (
+    <section class={`section${gi === 1 ? ' section--tint' : ''}`} id={g.id}>
+      <div class="container split">
+        <div>
+          <span class="big-n">{String(gi + 1).padStart(2, '0')}</span>
+          <span class="label">{g.label}</span>
+        </div>
+        <div>
+          <h2>{g.title}</h2>
+          <p class="lead measure">{g.intro}</p>
+          <ol class="pkgs">
+            {packages.filter((p) => p.group === g.id && isMain(p)).sort((a, b) => order(a) - order(b)).map(item)}
           </ol>
+          {packages.some((p) => p.group === g.id && !isMain(p)) && (
+            <details class="more-pkgs">
+              <summary>{more} ({packages.filter((p) => p.group === g.id && !isMain(p)).length})</summary>
+              <ol class="pkgs">{packages.filter((p) => p.group === g.id && !isMain(p)).map(item)}</ol>
+            </details>
+          )}
         </div>
       </div>
     </section>
-  ))}
+    );
+  })}
 
   <section class="section" id="how-it-works">
     <div class="container split">
@@ -147,6 +158,9 @@ const faqLabel = { en: 'FAQ', de: 'FAQ', ar: 'أسئلة' }[lang];
   .toc a:hover { color: var(--accent); }
   .big-n { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1; color: var(--vermilion); letter-spacing: -0.04em; margin-bottom: 12px; }
   .pkgs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .more-pkgs { margin-top: 18px; border-top: 1px solid var(--rule-strong); }
+  .more-pkgs summary { padding: 14px 0; cursor: pointer; font-family: var(--display); font-weight: 600; color: var(--accent); }
+  .more-pkgs .pkgs { margin-top: 0; }
   .pkg { padding: 22px 0 24px; border-top: 1px solid var(--rule); scroll-margin-top: 24px; }
   .pkg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .pkg h3 { font-size: 1.12rem; margin: 0; }
@@ -168,3 +182,13 @@ const faqLabel = { en: 'FAQ', de: 'FAQ', ar: 'أسئلة' }[lang];
   @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .pkgs, .terms { grid-template-columns: 1fr; } }
 </style>
+<script>
+  // An older link can point to a package that is folded away: open its list first.
+  const show = () => {
+    const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const box = el?.closest('details');
+    if (box && !box.open) { box.open = true; el?.scrollIntoView(); }
+  };
+  show();
+  window.addEventListener('hashchange', show);
+</script>

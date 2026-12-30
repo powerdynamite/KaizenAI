@@ -303,6 +303,10 @@ export const packageFaqs = [
   { q: 'What if a package is not the right fit?', a: 'Book a free 30-minute call and tell us the problem. We will recommend a package, shape a custom fixed-price quote, or tell you honestly if you do not need us.' },
 ];
 
+/** The short offer: only these are shown in the menu and open on /packages/. The others stay on that page, folded away. */
+export const MAIN_PACKAGES = ['kaizen-ppm-deployment', 'power-apps-build', 'ai-agent-pilot', 'architecture-session', 'support-essentials', 'support-growth', 'support-premium'];
+export const isMain = (p: Package) => MAIN_PACKAGES.includes(p.id);
+
 export const packagesForService = (slug: string) => packages.filter((p) => p.service === slug);
 
 export const formatPrice = (p: Package) => {
