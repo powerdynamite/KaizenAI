@@ -231,7 +231,7 @@ export const packages: Package[] = [
     id: 'kaizen-ppm-deployment',
     name: 'Kaizen PPM Deployment',
     group: 'project',
-    price: 6300,
+    price: 9999,
     from: true,
     duration: '4–8 weeks',
     summary: 'Kaizen PPM set up in your own tenant for a one-time fixed price. No per-user fee from us.',
